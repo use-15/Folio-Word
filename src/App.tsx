@@ -78,6 +78,7 @@ import type { DocumentTemplate } from './lib/templates';
 import type {
   CitationItem,
   CitationStyle,
+  DocViewMode,
   DocumentComment,
   DocumentFootnote,
   DocumentSnapshot,
@@ -86,6 +87,8 @@ import type {
   FormatPainterState,
   HeaderFooterConfig,
   LeftDrawerTab,
+  MailMergeRecipient,
+  MarkupMode,
   PageSetup,
   RightDrawerTab,
   StyleOverride,
@@ -93,7 +96,22 @@ import type {
 
 import { ensureFontLoaded, loadFontsForDocument } from './lib/fonts';
 import { TopBar } from './components/TopBar';
-import { FormattingToolbar } from './components/FormattingToolbar';
+import { WordRibbon } from './components/WordRibbon';
+import { FileBackstage, type BackstageSection } from './components/FileBackstage';
+import { OfflineIndicator, StandaloneInstallGuide } from './components/PWAInstall';
+import {
+  DrawCanvasOverlay,
+  type DrawCanvasHandle,
+  type DrawTool,
+} from './components/DrawCanvasOverlay';
+import {
+  AboutWordModal,
+  GoToModal,
+  MacrosModal,
+  MailMergeModal,
+  RestrictEditingModal,
+  ShareModal,
+} from './components/WordModals';
 import { SelectionBubbleMenu } from './components/SelectionBubbleMenu';
 import { ImageFloatingBar } from './components/ImageFloatingBar';
 import { HorizontalRuler } from './components/HorizontalRuler';
@@ -156,13 +174,30 @@ export default function App() {
 
   // Drawers & overlays
   const [leftDrawerOpen, setLeftDrawerOpen] = useState(false);
-  const [leftTab, setLeftTab] = useState<LeftDrawerTab>('documents');
+  const [leftTab, setLeftTab] = useState<LeftDrawerTab>('outline');
   const [rightDrawerOpen, setRightDrawerOpen] = useState(false);
-  const [rightTab, setRightTab] = useState<RightDrawerTab>('proofread');
+  const [rightTab, setRightTab] = useState<RightDrawerTab>('comments');
   const [findOpen, setFindOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [focusMode, setFocusMode] = useState(false);
   const [formatPainter, setFormatPainter] = useState<FormatPainterState | null>(null);
+  const [backstageOpen, setBackstageOpen] = useState(false);
+  const [backstageSection, setBackstageSection] = useState<BackstageSection>('info');
+
+  // Draw overlay state
+  const [drawTool, setDrawTool] = useState<DrawTool>('select');
+  const [drawColor, setDrawColor] = useState('#8B0000');
+  const [drawWidth, setDrawWidth] = useState(3);
+  const [drawRulerOn, setDrawRulerOn] = useState(false);
+  const drawCanvasRef = useRef<DrawCanvasHandle>(null);
+
+  // Mail Merge & Read Aloud
+  const [recipients, setRecipients] = useState<MailMergeRecipient[]>([
+    { id: 'r1', firstName: 'Elena', lastName: 'Rostova', company: 'Northwind Research', title: 'Principal Scientist', city: 'Zurich', email: 'elena@northwind.edu' },
+    { id: 'r2', firstName: 'Marcus', lastName: 'Chen', company: 'Pacific Labs', title: 'Engineering Lead', city: 'Singapore', email: 'm.chen@pacificlabs.io' },
+  ]);
+  const [mergePreviewIdx, setMergePreviewIdx] = useState<number | null>(null);
+  const [isSpeaking, setIsSpeaking] = useState(false);
 
   // Slash command state
   const [slashOpen, setSlashOpen] = useState(false);
@@ -186,6 +221,13 @@ export default function App() {
   const [typographyModalOpen, setTypographyModalOpen] = useState(false);
   const [backupModalOpen, setBackupModalOpen] = useState(false);
   const [comparePickerOpen, setComparePickerOpen] = useState(false);
+  const [shareModalOpen, setShareModalOpen] = useState(false);
+  const [restrictModalOpen, setRestrictModalOpen] = useState(false);
+  const [mailMergeOpen, setMailMergeOpen] = useState(false);
+  const [goToOpen, setGoToOpen] = useState(false);
+  const [macrosOpen, setMacrosOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const [installGuideOpen, setInstallGuideOpen] = useState(false);
   const [diffTarget, setDiffTarget] = useState<{
     title: string;
     leftLabel: string;
@@ -210,6 +252,7 @@ export default function App() {
   const formatPainterRef = useRef<FormatPainterState | null>(null);
   const smartTypeRef = useRef(prefs.smartTypography);
   const trackChangesRef = useRef(Boolean(prefs.trackChanges));
+  const autoSaveRef = useRef(prefs.autoSave !== false);
 
   useEffect(() => {
     docsRef.current = docs;
@@ -226,6 +269,9 @@ export default function App() {
   useEffect(() => {
     trackChangesRef.current = Boolean(prefs.trackChanges);
   }, [prefs.trackChanges]);
+  useEffect(() => {
+    autoSaveRef.current = prefs.autoSave !== false;
+  }, [prefs.autoSave]);
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 768px)');
@@ -279,6 +325,7 @@ export default function App() {
         });
         docsRef.current = next;
         if (debounce) {
+          if (!autoSaveRef.current) return next;
           setSaveState('saving');
           if (saveTimerRef.current) window.clearTimeout(saveTimerRef.current);
           saveTimerRef.current = window.setTimeout(() => {
@@ -557,8 +604,14 @@ export default function App() {
     }
   }, [activeDoc.id, activeDoc.content, activeDoc.pageSetup.fontFamily]);
 
+  // Sync restrictEditing read-only state onto editor
   useEffect(() => {
-    document.title = activeDoc.title ? `${activeDoc.title} — Folio` : 'Folio — Word Processor';
+    if (!editor) return;
+    editor.setEditable(!prefs.restrictEditing);
+  }, [editor, prefs.restrictEditing]);
+
+  useEffect(() => {
+    document.title = activeDoc.title ? `${activeDoc.title} — Word` : 'Word — Professional Document Processor';
   }, [activeDoc.title]);
 
   // Hydrate larger library from IndexedDB on boot if it contains newer or more docs
@@ -655,9 +708,29 @@ export default function App() {
     };
   }, []);
 
+  const isLandscapeTop = activeDoc.pageSetup.orientation === 'landscape';
+  const activeSheetWidthIn = isLandscapeTop ? activeDoc.pageSetup.heightIn : activeDoc.pageSetup.widthIn;
+  const activeSheetHeightIn = isLandscapeTop ? activeDoc.pageSetup.widthIn : activeDoc.pageSetup.heightIn;
+  const printablePageHeightPx = Math.max(
+    240,
+    Math.round((activeSheetHeightIn - activeDoc.pageSetup.marginsIn.top - activeDoc.pageSetup.marginsIn.bottom) * 96),
+  );
+
+  const pageBreakCount = useMemo(() => {
+    if (!editor) return 0;
+    let count = 0;
+    editor.state.doc.descendants((node) => {
+      if (node.type.name === 'pageBreak' || node.type.name === 'sectionBreak') {
+        count++;
+      }
+    });
+    return count;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editor, plainText]);
+
   const stats = useMemo(
-    () => computeDocumentStats(plainText, proseHeight),
-    [plainText, proseHeight],
+    () => computeDocumentStats(plainText, proseHeight, printablePageHeightPx, pageBreakCount),
+    [plainText, proseHeight, printablePageHeightPx, pageBreakCount],
   );
 
   const headings = useMemo(
@@ -907,13 +980,27 @@ export default function App() {
   const isLandscape = activeDoc.pageSetup.orientation === 'landscape';
   const sheetWidthIn = isLandscape ? activeDoc.pageSetup.heightIn : activeDoc.pageSetup.widthIn;
   const sheetHeightIn = isLandscape ? activeDoc.pageSetup.widthIn : activeDoc.pageSetup.heightIn;
-  const desktopSheetWidth = prefs.viewMode === 'web' ? 920 : Math.round(sheetWidthIn * 96);
-  const desktopSheetMinHeight = prefs.viewMode === 'web' ? 760 : Math.round(sheetHeightIn * 96);
+  const docViewModeEarly: DocViewMode = prefs.docViewMode || (prefs.viewMode === 'web' ? 'web' : 'print');
+  const isPaginatedView = docViewModeEarly === 'print' || docViewModeEarly === 'outline';
+  const desktopSheetWidth =
+    docViewModeEarly === 'web'
+      ? 920
+      : docViewModeEarly === 'read'
+        ? Math.min(820, Math.round(sheetWidthIn * 96))
+        : Math.round(sheetWidthIn * 96);
+  const desktopSheetMinHeight = docViewModeEarly === 'web' ? 760 : Math.round(sheetHeightIn * 96);
+  const pageGapPx = isPaginatedView ? 28 : 0;
   const padTop = Math.round(activeDoc.pageSetup.marginsIn.top * 96);
   const padRight = Math.round(activeDoc.pageSetup.marginsIn.right * 96);
   const padBottom = Math.round(activeDoc.pageSetup.marginsIn.bottom * 96);
   const padLeft = Math.round(activeDoc.pageSetup.marginsIn.left * 96);
-  const scaledHeight = Math.max(desktopSheetMinHeight, proseHeight + padTop + padBottom + 60) * prefs.zoom;
+  const totalVisualPages = isPaginatedView
+    ? Math.max(1, stats.estimatedPages, Math.ceil((proseHeight + padTop + padBottom) / Math.max(300, desktopSheetMinHeight)))
+    : 1;
+  const totalStackHeight = isPaginatedView
+    ? totalVisualPages * desktopSheetMinHeight + Math.max(0, totalVisualPages - 1) * pageGapPx
+    : Math.max(desktopSheetMinHeight, proseHeight + padTop + padBottom + 60);
+  const scaledHeight = totalStackHeight * prefs.zoom;
 
   const selectedQuote = useMemo(() => {
     if (!editor || editor.state.selection.empty) return '';
@@ -1056,6 +1143,7 @@ export default function App() {
       { id: 'track', label: 'Toggle track changes (suggesting)', category: 'Review', run: () => setPrefs((p) => ({ ...p, trackChanges: !p.trackChanges })) },
       { id: 'compare', label: 'Compare documents or snapshots', category: 'Review', run: () => setComparePickerOpen(true) },
       { id: 'backup', label: 'Offline backup bundle (.folio.json)', category: 'Storage', run: () => setBackupModalOpen(true) },
+      { id: 'install-app', label: 'Install app (laptop / Android)', category: 'App', run: () => setInstallGuideOpen(true) },
       { id: 'stats', label: 'Document statistics', category: 'Tools', run: () => setStatsModalOpen(true) },
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1076,40 +1164,193 @@ export default function App() {
 
   const activeLinkHref = editor?.getAttributes('link').href || '';
 
+  const handleToggleReadAloud = () => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      notify('Read Aloud is not supported in this browser.', 'error');
+      return;
+    }
+    if (isSpeaking) {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+      return;
+    }
+    const textToRead = selectedQuote || plainText.slice(0, 4000);
+    if (!textToRead.trim()) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(textToRead);
+    utter.lang = activeDoc.metadata.language || 'en-US';
+    utter.onend = () => setIsSpeaking(false);
+    utter.onerror = () => setIsSpeaking(false);
+    setIsSpeaking(true);
+    window.speechSynthesis.speak(utter);
+    notify('Reading document aloud…');
+  };
+
+  const handleDocViewModeChange = (mode: DocViewMode) => {
+    setPrefs((p) => ({
+      ...p,
+      docViewMode: mode,
+      viewMode: mode === 'web' ? 'web' : 'page',
+    }));
+    if (mode === 'outline') {
+      setLeftTab('outline');
+      setLeftDrawerOpen(true);
+    }
+    if (mode === 'read') {
+      notify('Read Mode enabled');
+    }
+  };
+
+  const handleRunMacro = (macroId: string) => {
+    if (!editor) return;
+    if (macroId === 'format-academic') {
+      ensureFontLoaded('Source Serif 4');
+      handleUpdatePageSetup({ fontFamily: '"Source Serif 4", Georgia, serif' });
+      editor.chain().focus().selectAll().setLineHeight('1.55').setTextAlign('justify').run();
+      notify('Applied Academic Manuscript formatting');
+    } else if (macroId === 'insert-signature') {
+      editor
+        .chain()
+        .focus('end')
+        .insertContent([
+          { type: 'paragraph', content: [{ type: 'text', text: 'Sincerely,' }] },
+          { type: 'paragraph', content: [{ type: 'text', marks: [{ type: 'bold' }], text: activeDoc.metadata.author || 'Local Author' }] },
+          { type: 'paragraph', content: [{ type: 'text', text: new Date().toLocaleDateString() }] },
+        ])
+        .run();
+      notify('Signature block inserted');
+    } else if (macroId === 'insert-exec-summary') {
+      editor
+        .chain()
+        .focus('start')
+        .insertContent([
+          {
+            type: 'callout',
+            content: [
+              { type: 'paragraph', content: [{ type: 'text', marks: [{ type: 'bold' }], text: 'Executive Summary' }] },
+              { type: 'paragraph', content: [{ type: 'text', text: 'Summarize primary objectives, findings, and recommended actions here.' }] },
+            ],
+          },
+        ])
+        .run();
+      notify('Executive summary inserted');
+    } else if (macroId === 'clean-whitespace') {
+      editor.chain().focus().setLineHeight('1.5').run();
+      notify('Normalized paragraph line spacing');
+    }
+  };
+
+  const handleGenerateMergedDoc = (recipient: MailMergeRecipient) => {
+    if (!editor) return;
+    const rawHtml = editor.getHTML();
+    const mergedHtml = rawHtml
+      .replace(/«FirstName»/g, recipient.firstName)
+      .replace(/«LastName»/g, recipient.lastName)
+      .replace(/«Company»/g, recipient.company)
+      .replace(/«Title»/g, recipient.title)
+      .replace(/«City»/g, recipient.city)
+      .replace(/«Email»/g, recipient.email);
+    const fresh = createDocument(`${activeDoc.title} — ${recipient.firstName} ${recipient.lastName}`);
+    const nextDocs = [fresh, ...docsRef.current];
+    setDocs(nextDocs);
+    docsRef.current = nextDocs;
+    setActiveDocId(fresh.id);
+    activeIdRef.current = fresh.id;
+    editor.commands.setContent(mergedHtml, true);
+    const finalDocs = nextDocs.map((d) => (d.id === fresh.id ? { ...d, content: editor.getJSON() } : d));
+    setDocs(finalDocs);
+    docsRef.current = finalDocs;
+    flushLibrary(finalDocs, fresh.id);
+    setMergePreviewIdx(null);
+    notify(`Generated merged document for ${recipient.firstName} ${recipient.lastName}`);
+  };
+
+  const handleScrollToPage = (pageNum: number) => {
+    const scroller = mainScrollRef.current;
+    if (!scroller) return;
+    const targetRatio = (pageNum - 1) / Math.max(1, stats.estimatedPages);
+    scroller.scrollTo({ top: targetRatio * scroller.scrollHeight, behavior: 'smooth' });
+    setCurrentPage(pageNum);
+  };
+
+  const handleJumpToSearchText = (query: string) => {
+    if (!editor) return;
+    const lowerQ = query.toLowerCase();
+    let targetPos: number | null = null;
+    editor.state.doc.descendants((node, pos) => {
+      if (targetPos !== null || !node.isText || !node.text) return;
+      const idx = node.text.toLowerCase().indexOf(lowerQ);
+      if (idx !== -1) targetPos = pos + idx;
+    });
+    if (targetPos !== null) {
+      editor.chain().focus().setTextSelection({ from: targetPos, to: targetPos + query.length }).scrollIntoView().run();
+    }
+  };
+
+  const markupMode: MarkupMode = prefs.markupMode || 'all';
+  const docViewMode: DocViewMode = prefs.docViewMode || (prefs.viewMode === 'web' ? 'web' : 'print');
+  const activeCommentsCount = activeDoc.comments.filter((c) => !c.resolved).length;
+
   return (
-    <div className="h-dvh w-full flex flex-col bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4] overflow-hidden transition-colors">
+    <div className="h-dvh w-full flex flex-col bg-[#E8EAED] dark:bg-[#14161A] text-[#252525] dark:text-[#ECEEF2] overflow-hidden transition-colors">
       {!focusMode && (
         <TopBar
           title={activeDoc.title}
-          starred={activeDoc.metadata.starred}
           darkMode={prefs.darkMode}
           onToggleDarkMode={() => setPrefs((p) => ({ ...p, darkMode: !p.darkMode }))}
           onTitleChange={(nextTitle) =>
             updateActiveDoc((d) => ({ ...d, title: nextTitle }), false)
           }
-          onToggleStar={() =>
-            updateActiveDoc(
-              (d) => ({ ...d, metadata: { ...d.metadata, starred: !d.metadata.starred } }),
-              false,
-            )
-          }
           saveState={saveState}
           lastSavedAt={lastSavedAt}
-          leftDrawerOpen={leftDrawerOpen}
-          rightDrawerOpen={rightDrawerOpen}
-          onToggleLeftDrawer={() => setLeftDrawerOpen((v) => !v)}
-          onToggleRightDrawer={() => setRightDrawerOpen((v) => !v)}
-          onExportDocx={handleExportDocx}
-          onExportHtml={handleExportHtml}
-          onExportMarkdown={handleExportMarkdown}
-          onExportText={handleExportText}
-          onOpenPrintPreview={() => setPrintPreviewOpen(true)}
+          autoSave={prefs.autoSave !== false}
+          onToggleAutoSave={() =>
+            setPrefs((p) => ({ ...p, autoSave: p.autoSave === false }))
+          }
+          canUndo={Boolean(editor?.can().undo())}
+          canRedo={Boolean(editor?.can().redo())}
+          onUndo={() => editor?.chain().focus().undo().run()}
+          onRedo={() => editor?.chain().focus().redo().run()}
+          onSaveNow={() => {
+            flushLibrary(docsRef.current, activeIdRef.current);
+            notify('Document saved locally');
+          }}
+          onPrintPreview={() => setPrintPreviewOpen(true)}
+          onQuickPrint={() => window.print()}
+          onOpenBackstage={() => {
+            setBackstageSection('info');
+            setBackstageOpen(true);
+          }}
+          onOpenOpenTab={() => {
+            setBackstageSection('open');
+            setBackstageOpen(true);
+          }}
+          onNewDocument={handleCreateBlank}
+          onOpenPalette={() => setPaletteOpen(true)}
+          onOpenShare={() => setShareModalOpen(true)}
+          commentsCount={activeCommentsCount}
+          onToggleComments={() => {
+            setRightTab('comments');
+            setRightDrawerOpen((v) => (rightTab === 'comments' ? !v : true));
+          }}
+          qatItems={prefs.qatItems || ['save', 'undo', 'redo', 'print', 'quickPrint', 'open', 'new']}
+          onToggleQatItem={(id) =>
+            setPrefs((p) => {
+              const cur = p.qatItems || ['save', 'undo', 'redo', 'print', 'quickPrint', 'open', 'new'];
+              return {
+                ...p,
+                qatItems: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id],
+              };
+            })
+          }
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          onToggleLeftDrawer={() => setLeftDrawerOpen((v) => !v)}
+          leftDrawerOpen={leftDrawerOpen}
         />
       )}
 
       {!focusMode && editor && (
-        <FormattingToolbar
+        <WordRibbon
           editor={editor}
           activeTab={prefs.activeTab}
           onTabChange={(tab) => setPrefs((p) => ({ ...p, activeTab: tab }))}
@@ -1117,6 +1358,10 @@ export default function App() {
           onToggleRibbonCollapsed={() =>
             setPrefs((p) => ({ ...p, ribbonCollapsed: !p.ribbonCollapsed }))
           }
+          onOpenBackstage={() => {
+            setBackstageSection('info');
+            setBackstageOpen(true);
+          }}
           recentFonts={prefs.recentFonts}
           onSelectFont={handleSelectFont}
           formatPainter={formatPainter}
@@ -1130,23 +1375,61 @@ export default function App() {
           }}
           pageSetup={activeDoc.pageSetup}
           onUpdatePageSetup={handleUpdatePageSetup}
-          viewMode={prefs.viewMode}
-          onViewModeChange={(mode) => setPrefs((p) => ({ ...p, viewMode: mode }))}
+          docViewMode={docViewMode}
+          onDocViewModeChange={handleDocViewModeChange}
+          pageMovement={prefs.pageMovement || 'vertical'}
+          onPageMovementChange={(m) => setPrefs((p) => ({ ...p, pageMovement: m }))}
           showRuler={prefs.showRuler}
           onToggleRuler={() => setPrefs((p) => ({ ...p, showRuler: !p.showRuler }))}
+          showGridlines={Boolean(prefs.showGridlines)}
+          onToggleGridlines={() =>
+            setPrefs((p) => ({ ...p, showGridlines: !p.showGridlines }))
+          }
           showFormattingMarks={prefs.showFormattingMarks}
           onToggleFormattingMarks={() =>
             setPrefs((p) => ({ ...p, showFormattingMarks: !p.showFormattingMarks }))
+          }
+          showThumbnails={Boolean(prefs.showThumbnails)}
+          onToggleThumbnails={() => setPrefs((p) => ({ ...p, showThumbnails: !p.showThumbnails }))}
+          showLineNumbers={Boolean(activeDoc.pageSetup.showLineNumbers)}
+          onToggleLineNumbers={() =>
+            handleUpdatePageSetup({ showLineNumbers: !activeDoc.pageSetup.showLineNumbers })
           }
           spellCheckEnabled={prefs.spellCheckEnabled}
           onToggleSpellCheck={() =>
             setPrefs((p) => ({ ...p, spellCheckEnabled: !p.spellCheckEnabled }))
           }
-          smartTypography={prefs.smartTypography}
-          onToggleSmartTypography={() =>
-            setPrefs((p) => ({ ...p, smartTypography: !p.smartTypography }))
-          }
+          trackChanges={Boolean(prefs.trackChanges)}
+          onToggleTrackChanges={() => {
+            setPrefs((p) => ({ ...p, trackChanges: !p.trackChanges }));
+            notify(!prefs.trackChanges ? 'Track Changes enabled' : 'Track Changes paused');
+          }}
+          markupMode={markupMode}
+          onMarkupModeChange={(m) => setPrefs((p) => ({ ...p, markupMode: m }))}
+          restrictEditing={Boolean(prefs.restrictEditing)}
+          onOpenRestrictModal={() => setRestrictModalOpen(true)}
+          onAcceptAllChanges={() => {
+            editor.commands.acceptAllTrackedChanges();
+            notify('Accepted all tracked changes');
+          }}
+          onRejectAllChanges={() => {
+            editor.commands.rejectAllTrackedChanges();
+            notify('Rejected all tracked changes');
+          }}
+          drawActive={prefs.activeTab === 'draw'}
+          drawTool={drawTool}
+          drawColor={drawColor}
+          drawWidth={drawWidth}
+          drawRulerOn={drawRulerOn}
+          onDrawToolChange={setDrawTool}
+          onDrawColorChange={setDrawColor}
+          onDrawWidthChange={setDrawWidth}
+          onToggleDrawRuler={() => setDrawRulerOn((v) => !v)}
+          onDrawInkToShape={() => drawCanvasRef.current?.convertInkToShape()}
+          onDrawReplay={() => drawCanvasRef.current?.replayInk()}
+          onDrawClear={() => drawCanvasRef.current?.clearInk()}
           onOpenFind={() => setFindOpen(true)}
+          onOpenGoTo={() => setGoToOpen(true)}
           onOpenLinkModal={() => setLinkModalOpen(true)}
           onOpenImageModal={() => setImageModalOpen(true)}
           onOpenSymbolsModal={() => setSymbolsModalOpen(true)}
@@ -1154,6 +1437,15 @@ export default function App() {
           onOpenHeaderFooterModal={() => setHeaderFooterModalOpen(true)}
           onOpenStatsModal={() => setStatsModalOpen(true)}
           onOpenShortcutsModal={() => setShortcutsModalOpen(true)}
+          onOpenTypographyModal={() => setTypographyModalOpen(true)}
+          onOpenFootnotesModal={() => setFootnotesModalOpen(true)}
+          onOpenMathModal={() => setMathModalOpen(true)}
+          onOpenCitationsModal={() => setCitationsModalOpen(true)}
+          onOpenSectionModal={() => setSectionModalOpen(true)}
+          onOpenCompareModal={() => setComparePickerOpen(true)}
+          onOpenMailMergeModal={() => setMailMergeOpen(true)}
+          onOpenMacrosModal={() => setMacrosOpen(true)}
+          onOpenAboutModal={() => setAboutOpen(true)}
           onOpenOutline={() => {
             setLeftTab('outline');
             setLeftDrawerOpen(true);
@@ -1166,10 +1458,23 @@ export default function App() {
             setRightTab('dictionary');
             setRightDrawerOpen(true);
           }}
-          onAddComment={() => {
+          onOpenThesaurus={() => {
+            setRightTab('thesaurus');
+            setRightDrawerOpen(true);
+          }}
+          onOpenComments={() => {
             setRightTab('comments');
             setRightDrawerOpen(true);
           }}
+          onOpenProperties={() => {
+            setRightTab('properties');
+            setRightDrawerOpen(true);
+          }}
+          onOpenHelpPane={() => {
+            setRightTab('help');
+            setRightDrawerOpen(true);
+          }}
+          onOpenPalette={() => setPaletteOpen(true)}
           onEnterFocusMode={() => {
             setLeftDrawerOpen(false);
             setRightDrawerOpen(false);
@@ -1177,40 +1482,33 @@ export default function App() {
             setFocusMode(true);
             notify('Focus mode enabled — press Esc to exit');
           }}
-          onApplyTheme={(fontFamily, pageBg) => {
-            ensureFontLoaded(fontFamily);
-            handleUpdatePageSetup({ fontFamily, backgroundColor: pageBg });
-            notify('Theme applied');
-          }}
-          onNotify={notify}
-          showThumbnails={Boolean(prefs.showThumbnails)}
-          onToggleThumbnails={() => setPrefs((p) => ({ ...p, showThumbnails: !p.showThumbnails }))}
-          trackChanges={Boolean(prefs.trackChanges)}
-          onToggleTrackChanges={() => {
-            setPrefs((p) => ({ ...p, trackChanges: !p.trackChanges }));
-            notify(!prefs.trackChanges ? 'Suggesting mode enabled' : 'Editing mode enabled');
-          }}
-          onAcceptAllChanges={() => {
-            editor.commands.acceptAllTrackedChanges();
-            notify('Accepted all tracked changes');
-          }}
-          onRejectAllChanges={() => {
-            editor.commands.rejectAllTrackedChanges();
-            notify('Rejected all tracked changes');
-          }}
-          showLineNumbers={Boolean(activeDoc.pageSetup.showLineNumbers)}
-          onToggleLineNumbers={() =>
-            handleUpdatePageSetup({ showLineNumbers: !activeDoc.pageSetup.showLineNumbers })
-          }
-          onOpenPalette={() => setPaletteOpen(true)}
-          onOpenTypographyModal={() => setTypographyModalOpen(true)}
-          onOpenFootnotesModal={() => setFootnotesModalOpen(true)}
-          onOpenMathModal={() => setMathModalOpen(true)}
-          onOpenCitationsModal={() => setCitationsModalOpen(true)}
-          onOpenSectionModal={() => setSectionModalOpen(true)}
-          onOpenCompareModal={() => setComparePickerOpen(true)}
-          onOpenBackupModal={() => setBackupModalOpen(true)}
           onCreateChartFromTable={handleOpenChartFromTable}
+          onZoomChange={(z) => setPrefs((p) => ({ ...p, zoom: z }))}
+          zoom={prefs.zoom}
+          isSpeaking={isSpeaking}
+          onToggleReadAloud={handleToggleReadAloud}
+          onApplyTheme={(fontFamily, pageBg, headingColor) => {
+            ensureFontLoaded(fontFamily);
+            handleUpdatePageSetup({
+              fontFamily,
+              backgroundColor: pageBg,
+              ...(headingColor
+                ? {
+                    styleOverrides: {
+                      ...(activeDoc.pageSetup.styleOverrides || {}),
+                      h1: { ...(activeDoc.pageSetup.styleOverrides?.h1 || {}), color: headingColor },
+                    },
+                  }
+                : {}),
+            });
+            notify('Document theme applied');
+          }}
+          onInsertMergeField={(field) => {
+            editor.chain().focus().insertContent(`«${field}»`).run();
+            notify(`Inserted «${field}» merge field`);
+          }}
+          headerFooterActive={headerFooterModalOpen}
+          onNotify={notify}
         />
       )}
 
@@ -1269,6 +1567,12 @@ export default function App() {
               editor.chain().focus().setTextSelection(pos + 1).scrollIntoView().run();
               if (!isDesktop) setLeftDrawerOpen(false);
             }}
+            pageCount={stats.estimatedPages}
+            currentPage={currentPage}
+            plainText={plainText}
+            pageSetup={activeDoc.pageSetup}
+            onSelectPage={handleScrollToPage}
+            onJumpToSearchText={handleJumpToSearchText}
             snapshots={snapshots}
             onSaveSnapshot={(label) => {
               const next = saveSnapshot(activeDoc, label, stats.words);
@@ -1297,22 +1601,17 @@ export default function App() {
         {!focusMode && prefs.showThumbnails && (
           <PageThumbnailsPane
             open={Boolean(prefs.showThumbnails)}
-            pageCount={stats.estimatedPages}
+            pageCount={totalVisualPages}
             currentPage={currentPage}
             plainText={plainText}
-            onSelectPage={(pageNum) => {
-              const scroller = mainScrollRef.current;
-              if (!scroller) return;
-              const targetRatio = (pageNum - 1) / Math.max(1, stats.estimatedPages);
-              scroller.scrollTo({ top: targetRatio * scroller.scrollHeight, behavior: 'smooth' });
-              setCurrentPage(pageNum);
-            }}
+            pageSetup={activeDoc.pageSetup}
+            onSelectPage={handleScrollToPage}
             onClose={() => setPrefs((p) => ({ ...p, showThumbnails: false }))}
           />
         )}
 
         <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-          {!focusMode && prefs.showRuler && prefs.viewMode === 'page' && (
+          {!focusMode && prefs.showRuler && isPaginatedView && (
             <HorizontalRuler
               pageSetup={activeDoc.pageSetup}
               zoom={prefs.zoom}
@@ -1324,10 +1623,14 @@ export default function App() {
             />
           )}
 
-          {/* Main Writing Canvas — single EditorContent mount */}
+          {/* Main Writing Canvas — single EditorContent mount with true visual multi-page sheet stack */}
           <main
             ref={mainScrollRef}
-            className={`print-scroll-reset flex-1 overflow-auto md:py-7 md:px-6 pb-20 md:pb-10 ${
+            className={`print-scroll-reset flex-1 overflow-auto md:py-7 md:px-6 pb-20 md:pb-10 markup-${markupMode} view-mode-${docViewMode} ${
+              prefs.pageMovement === 'sideToSide' ? 'side-by-side-canvas' : ''
+            } ${
+              prefs.showGridlines ? 'show-gridlines' : ''
+            } ${
               prefs.showFormattingMarks ? 'show-formatting-marks' : ''
             } ${
               activeDoc.pageSetup.showLineNumbers ? 'show-line-numbers' : ''
@@ -1339,7 +1642,91 @@ export default function App() {
                   : ''
             }`}
           >
-            <div className="md:flex md:justify-center min-h-full">
+            {mergePreviewIdx !== null && recipients[mergePreviewIdx] && (
+              <div className="no-print max-w-2xl mx-auto mb-3 px-3 py-2 rounded-md bg-[#FFF4CC] border border-[#FFC107] text-[#252525] text-[12px] flex items-center justify-between gap-3">
+                <span>
+                  Previewing Mail Merge record: <strong>{recipients[mergePreviewIdx].firstName} {recipients[mergePreviewIdx].lastName}</strong> ({recipients[mergePreviewIdx].company})
+                </span>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleGenerateMergedDoc(recipients[mergePreviewIdx])}
+                    className="px-2 py-0.5 rounded bg-[#8B0000] text-white font-medium"
+                  >
+                    Create Merged Doc
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMergePreviewIdx(null)}
+                    className="text-[#666666] hover:underline"
+                  >
+                    Exit Preview
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Side-to-side pagination badge when active */}
+            {prefs.pageMovement === 'sideToSide' && isDesktop && isPaginatedView && (
+              <div className="no-print max-w-2xl mx-auto mb-3 px-3 py-1.5 rounded-md bg-[#EAF3FC] border border-[#B7D5F6] text-[#0D3B66] text-[11.5px] flex items-center justify-between">
+                <span>
+                  <strong>Side-to-Side View:</strong> {totalVisualPages} {totalVisualPages === 1 ? 'page' : 'pages'} · {Math.round(sheetWidthIn * 100) / 100}" × {Math.round(sheetHeightIn * 100) / 100}"
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => handleScrollToPage(Math.max(1, currentPage - 1))}
+                    disabled={currentPage <= 1}
+                    className="px-2 py-0.5 rounded border border-[#B7D5F6] bg-white disabled:opacity-40"
+                  >
+                    Prev Page
+                  </button>
+                  <span className="font-mono tabular-nums text-[11px] font-semibold">
+                    {currentPage} / {totalVisualPages}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => handleScrollToPage(Math.min(totalVisualPages, currentPage + 1))}
+                    disabled={currentPage >= totalVisualPages}
+                    className="px-2 py-0.5 rounded border border-[#B7D5F6] bg-white disabled:opacity-40"
+                  >
+                    Next Page
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div className="md:flex md:justify-center md:items-start md:gap-2 min-h-full">
+              {/* Optional Desktop Vertical Ruler */}
+              {!focusMode && isDesktop && prefs.showRuler && isPaginatedView && (
+                <div
+                  aria-hidden="true"
+                  style={{ height: `${Math.min(scaledHeight, desktopSheetMinHeight * prefs.zoom)}px` }}
+                  className="no-print w-5 shrink-0 bg-[#F3F4F6] dark:bg-[#1E222A] border border-[#D9DDE3] dark:border-[#2A2F3A] rounded-[2px] relative overflow-hidden select-none"
+                >
+                  {Array.from({ length: Math.ceil(sheetHeightIn) + 1 }).map((_, inch) => {
+                    const topPx = inch * 96 * prefs.zoom;
+                    const inMargin =
+                      inch < activeDoc.pageSetup.marginsIn.top ||
+                      inch > sheetHeightIn - activeDoc.pageSetup.marginsIn.bottom;
+                    return (
+                      <div
+                        key={inch}
+                        style={{ top: `${topPx}px` }}
+                        className="absolute left-0 right-0 flex items-start"
+                      >
+                        <div className={`w-full border-t ${inMargin ? 'border-[#C2C8D1] dark:border-[#3A4150]' : 'border-[#8B0000]/45'}`} />
+                        {inch > 0 && inch < Math.ceil(sheetHeightIn) && (
+                          <span className="absolute right-0.5 top-0.5 text-[8px] font-mono text-[#666666] dark:text-[#9AA3B2] leading-none">
+                            {inch}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+
               <div
                 style={
                   isDesktop
@@ -1361,14 +1748,12 @@ export default function App() {
                     isDesktop
                       ? {
                           width: `${desktopSheetWidth}px`,
-                          minHeight: `${desktopSheetMinHeight}px`,
+                          minHeight: `${totalStackHeight}px`,
                           paddingTop: `${padTop}px`,
                           paddingRight: `${padRight}px`,
                           paddingBottom: `${padBottom}px`,
                           paddingLeft: `${padLeft}px`,
-                          backgroundColor: activeDoc.pageSetup.backgroundColor,
-                          borderColor: activeDoc.pageSetup.pageBorder ? '#64748b' : '#e2e5eb',
-                          borderWidth: activeDoc.pageSetup.pageBorder ? '1.5px' : '1px',
+                          backgroundColor: isPaginatedView ? 'transparent' : activeDoc.pageSetup.backgroundColor,
                           transform: `scale(${prefs.zoom})`,
                           transformOrigin: 'top left',
                         }
@@ -1376,32 +1761,157 @@ export default function App() {
                           backgroundColor: activeDoc.pageSetup.backgroundColor,
                         }
                   }
-                  className="print-sheet relative w-full min-h-full bg-white px-5 pt-6 pb-24 md:shadow-[0_2px_12px_rgba(20,24,33,0.06)] md:rounded-[2px] cursor-text overflow-hidden"
+                  className={`print-sheet relative w-full min-h-full px-5 pt-6 pb-24 md:p-0 cursor-text ${
+                    isPaginatedView && isDesktop ? '' : 'bg-white md:shadow-[0_3px_16px_rgba(0,0,0,0.12)] md:rounded-[2px]'
+                  }`}
                 >
-                  {/* Watermark */}
-                  {activeDoc.pageSetup.watermark.enabled && activeDoc.pageSetup.watermark.text && (
-                    <div
-                      aria-hidden="true"
-                      style={{
-                        opacity: activeDoc.pageSetup.watermark.opacity,
-                        transform: `translate(-50%, -50%) rotate(${activeDoc.pageSetup.watermark.angle}deg)`,
-                      }}
-                      className="pointer-events-none select-none absolute top-1/2 left-1/2 text-[54px] md:text-[76px] font-bold tracking-[0.18em] text-[#141821] whitespace-nowrap z-0"
-                    >
-                      {activeDoc.pageSetup.watermark.text}
+                  {/* True Visual Multi-Page Sheet Backdrop Stack (Desktop Print Layout) */}
+                  {isDesktop && isPaginatedView && (
+                    <div aria-hidden="true" className="no-print pointer-events-none absolute inset-0 z-0 flex flex-col">
+                      {Array.from({ length: totalVisualPages }).map((_, idx) => {
+                        const pageNum = idx + 1;
+                        const hideFirst = activeDoc.headerFooter.differentFirstPage && pageNum === 1;
+                        const numPos = activeDoc.headerFooter.pageNumberPosition || 'right';
+                        const justifyClass =
+                          numPos === 'left'
+                            ? 'justify-start'
+                            : numPos === 'center'
+                              ? 'justify-center'
+                              : 'justify-end';
+                        return (
+                          <div key={pageNum} className="shrink-0 flex flex-col">
+                            <div
+                              style={{
+                                height: `${desktopSheetMinHeight}px`,
+                                backgroundColor: activeDoc.pageSetup.backgroundColor,
+                                borderColor: activeDoc.pageSetup.pageBorder ? '#8B0000' : '#D0D5DD',
+                                borderWidth: activeDoc.pageSetup.pageBorder ? '1.5px' : '1px',
+                                paddingLeft: `${padLeft}px`,
+                                paddingRight: `${padRight}px`,
+                              }}
+                              className="relative w-full border shadow-[0_3px_14px_rgba(0,0,0,0.10)] rounded-[2px] overflow-hidden flex flex-col justify-between"
+                            >
+                              {/* Per-page Watermark */}
+                              {activeDoc.pageSetup.watermark.enabled && activeDoc.pageSetup.watermark.text && (
+                                <div
+                                  style={{
+                                    opacity: activeDoc.pageSetup.watermark.opacity,
+                                    transform: `translate(-50%, -50%) rotate(${activeDoc.pageSetup.watermark.angle}deg)`,
+                                  }}
+                                  className="absolute top-1/2 left-1/2 text-[58px] font-bold tracking-[0.18em] text-[#141821] whitespace-nowrap"
+                                >
+                                  {activeDoc.pageSetup.watermark.text}
+                                </div>
+                              )}
+
+                              {/* Per-page Running Header */}
+                              <div className="pt-4 pb-1.5 min-h-[36px] flex items-center justify-between text-[10.5px] text-[#666666] border-b border-transparent">
+                                {!hideFirst && activeDoc.headerFooter.enabled && activeDoc.headerFooter.headerText ? (
+                                  <span className="truncate w-full pb-1 border-b border-[#E5E7EB]">
+                                    {activeDoc.headerFooter.headerText}
+                                  </span>
+                                ) : null}
+                              </div>
+
+                              {/* Per-page Running Footer */}
+                              <div className="pb-4 pt-1.5 min-h-[38px] text-[10.5px] text-[#666666]">
+                                {!hideFirst &&
+                                  activeDoc.headerFooter.enabled &&
+                                  (activeDoc.headerFooter.footerText || activeDoc.headerFooter.showPageNumbers) && (
+                                    <div className="pt-1 border-t border-[#E5E7EB] flex items-center justify-between gap-4">
+                                      {numPos === 'left' && activeDoc.headerFooter.showPageNumbers ? (
+                                        <>
+                                          <span className="font-mono tabular-nums shrink-0 font-medium">
+                                            Page {pageNum}
+                                            {activeDoc.headerFooter.pageNumberFormat === 'pageOfTotal'
+                                              ? ` of ${totalVisualPages}`
+                                              : ''}
+                                          </span>
+                                          <span className="truncate">{activeDoc.headerFooter.footerText}</span>
+                                        </>
+                                      ) : numPos === 'center' && activeDoc.headerFooter.showPageNumbers ? (
+                                        <div className={`w-full text-center font-mono tabular-nums ${justifyClass}`}>
+                                          Page {pageNum}
+                                          {activeDoc.headerFooter.pageNumberFormat === 'pageOfTotal'
+                                            ? ` of ${totalVisualPages}`
+                                            : ''}
+                                          {activeDoc.headerFooter.footerText ? ` · ${activeDoc.headerFooter.footerText}` : ''}
+                                        </div>
+                                      ) : (
+                                        <>
+                                          <span className="truncate">{activeDoc.headerFooter.footerText}</span>
+                                          {activeDoc.headerFooter.showPageNumbers && (
+                                            <span className="font-mono tabular-nums shrink-0 font-medium">
+                                              Page {pageNum}
+                                              {activeDoc.headerFooter.pageNumberFormat === 'pageOfTotal'
+                                                ? ` of ${totalVisualPages}`
+                                                : ''}
+                                            </span>
+                                          )}
+                                        </>
+                                      )}
+                                    </div>
+                                  )}
+                              </div>
+                            </div>
+
+                            {/* Crisp workspace gap between pages */}
+                            {idx < totalVisualPages - 1 && (
+                              <div
+                                style={{ height: `${pageGapPx}px` }}
+                                className="w-full flex items-center justify-center bg-transparent"
+                              >
+                                <span className="px-2.5 py-0.5 rounded-full bg-[#DDE1E7] dark:bg-[#252A34] text-[#555555] dark:text-[#9AA3B2] text-[10px] font-mono tabular-nums">
+                                  Page {pageNum + 1} of {totalVisualPages}
+                                </span>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   )}
 
-                  {/* Running Header */}
-                  {activeDoc.headerFooter.enabled && activeDoc.headerFooter.headerText && (
-                    <div
-                      onDoubleClick={() => setHeaderFooterModalOpen(true)}
-                      title="Double-click to edit header"
-                      className="relative z-10 text-[11px] text-[#5c6475] pb-2 mb-5 border-b border-[#e2e5eb] flex items-center justify-between cursor-pointer select-none"
-                    >
-                      <span>{activeDoc.headerFooter.headerText}</span>
-                    </div>
-                  )}
+                  {/* Freehand Ink Canvas Overlay */}
+                  <DrawCanvasOverlay
+                    ref={drawCanvasRef}
+                    docId={activeDoc.id}
+                    active={prefs.activeTab === 'draw'}
+                    tool={drawTool}
+                    color={drawColor}
+                    width={drawWidth}
+                    rulerOn={drawRulerOn}
+                    onNotify={notify}
+                  />
+
+                  {/* Mobile / Non-paginated Watermark */}
+                  {(!isDesktop || !isPaginatedView) &&
+                    activeDoc.pageSetup.watermark.enabled &&
+                    activeDoc.pageSetup.watermark.text && (
+                      <div
+                        aria-hidden="true"
+                        style={{
+                          opacity: activeDoc.pageSetup.watermark.opacity,
+                          transform: `translate(-50%, -50%) rotate(${activeDoc.pageSetup.watermark.angle}deg)`,
+                        }}
+                        className="pointer-events-none select-none absolute top-1/2 left-1/2 text-[54px] md:text-[76px] font-bold tracking-[0.18em] text-[#141821] whitespace-nowrap z-0"
+                      >
+                        {activeDoc.pageSetup.watermark.text}
+                      </div>
+                    )}
+
+                  {/* Header click-to-edit zone (visible directly on mobile / non-paginated) */}
+                  {(!isDesktop || !isPaginatedView) &&
+                    activeDoc.headerFooter.enabled &&
+                    activeDoc.headerFooter.headerText && (
+                      <div
+                        onDoubleClick={() => setHeaderFooterModalOpen(true)}
+                        title="Double-click to edit header"
+                        className="relative z-10 text-[11px] text-[#5c6475] pb-2 mb-5 border-b border-[#e2e5eb] flex items-center justify-between cursor-pointer select-none"
+                      >
+                        <span>{activeDoc.headerFooter.headerText}</span>
+                      </div>
+                    )}
 
                   <div
                     ref={proseWrapperRef}
@@ -1435,15 +1945,16 @@ export default function App() {
                     >
                       {activeDoc.footnotes.map((fn) => (
                         <div key={fn.id} className="flex gap-1.5">
-                          <span className="font-mono font-semibold text-[#1d4ed8]">[{fn.number}]</span>
+                          <span className="font-mono font-semibold text-[#1565C0]">[{fn.number}]</span>
                           <span>{fn.text}</span>
                         </div>
                       ))}
                     </section>
                   )}
 
-                  {/* Running Footer */}
-                  {activeDoc.headerFooter.enabled &&
+                  {/* Footer click-to-edit zone (visible directly on mobile / non-paginated) */}
+                  {(!isDesktop || !isPaginatedView) &&
+                    activeDoc.headerFooter.enabled &&
                     (activeDoc.headerFooter.footerText || activeDoc.headerFooter.showPageNumbers) && (
                       <div
                         onDoubleClick={() => setHeaderFooterModalOpen(true)}
@@ -1455,7 +1966,7 @@ export default function App() {
                           <span className="font-mono tabular-nums">
                             Page {currentPage}
                             {activeDoc.headerFooter.pageNumberFormat === 'pageOfTotal'
-                              ? ` of ${stats.estimatedPages}`
+                              ? ` of ${totalVisualPages}`
                               : ''}
                           </span>
                         )}
@@ -1473,6 +1984,7 @@ export default function App() {
             tab={rightTab}
             onTabChange={setRightTab}
             onClose={() => setRightDrawerOpen(false)}
+            editor={editor}
             spellCheckEnabled={prefs.spellCheckEnabled}
             onToggleSpellCheck={() =>
               setPrefs((p) => ({ ...p, spellCheckEnabled: !p.spellCheckEnabled }))
@@ -1574,7 +2086,7 @@ export default function App() {
             trackChanges={Boolean(prefs.trackChanges)}
             onToggleTrackChanges={() => {
               setPrefs((p) => ({ ...p, trackChanges: !p.trackChanges }));
-              notify(!prefs.trackChanges ? 'Suggesting mode enabled' : 'Editing mode enabled');
+              notify(!prefs.trackChanges ? 'Track Changes enabled' : 'Track Changes paused');
             }}
             onAcceptAllChanges={() => {
               editor?.commands.acceptAllTrackedChanges();
@@ -1586,6 +2098,11 @@ export default function App() {
             }}
             onJumpToCommentAnchor={handleJumpToCommentAnchor}
             onOpenCompare={() => setComparePickerOpen(true)}
+            onReplaceSelection={(word) => {
+              editor?.chain().focus().insertContent(word).run();
+              notify(`Inserted synonym “${word}”`);
+            }}
+            onOpenShortcuts={() => setShortcutsModalOpen(true)}
           />
         )}
       </div>
@@ -1595,14 +2112,26 @@ export default function App() {
         <StatusBar
           stats={stats}
           currentPage={currentPage}
+          language={activeDoc.metadata.language || prefs.language}
+          paperSize={activeDoc.pageSetup}
+          onOpenPageSetup={() => setPageSetupModalOpen(true)}
           trackChanges={Boolean(prefs.trackChanges)}
+          restrictEditing={Boolean(prefs.restrictEditing)}
+          docViewMode={docViewMode}
+          onDocViewModeChange={handleDocViewModeChange}
           zoom={prefs.zoom}
           spellCheckEnabled={prefs.spellCheckEnabled}
+          proofreadIssuesCount={proofreadIssues.length}
           onZoomChange={(zoom) => setPrefs((p) => ({ ...p, zoom }))}
           onToggleSpellCheck={() =>
             setPrefs((p) => ({ ...p, spellCheckEnabled: !p.spellCheckEnabled }))
           }
-          onOpenPalette={() => setPaletteOpen(true)}
+          onOpenProofread={() => {
+            setRightTab('proofread');
+            setRightDrawerOpen(true);
+          }}
+          onOpenStats={() => setStatsModalOpen(true)}
+          onOpenGoTo={() => setGoToOpen(true)}
         />
       )}
 
@@ -1655,6 +2184,7 @@ export default function App() {
         onOpenPageSetup={() => setPageSetupModalOpen(true)}
         onOpenHeaderFooter={() => setHeaderFooterModalOpen(true)}
         onNewDocument={handleCreateBlank}
+        onOpenInstallGuide={() => setInstallGuideOpen(true)}
         onExportDocx={handleExportDocx}
         onExportHtml={handleExportHtml}
         onExportMarkdown={handleExportMarkdown}
@@ -1933,6 +2463,101 @@ export default function App() {
           notify(`Restored ${importedDocs.length} document${importedDocs.length === 1 ? '' : 's'}`);
         }}
       />
+
+      <FileBackstage
+        open={backstageOpen}
+        initialSection={backstageSection}
+        onClose={() => setBackstageOpen(false)}
+        docs={docs}
+        activeDoc={activeDoc}
+        stats={stats}
+        snapshots={snapshots}
+        prefs={prefs}
+        proofreadIssuesCount={proofreadIssues.length}
+        onSelectDoc={(id) => {
+          const found = docs.find((d) => d.id === id);
+          if (found) switchToDocument(found);
+        }}
+        onCreateBlank={handleCreateBlank}
+        onUseTemplate={handleUseTemplate}
+        onDuplicateDoc={handleDuplicateDoc}
+        onImportFile={handleImportFile}
+        onSaveNow={() => flushLibrary(docsRef.current, activeIdRef.current)}
+        onExportDocx={handleExportDocx}
+        onExportHtml={handleExportHtml}
+        onExportMarkdown={handleExportMarkdown}
+        onExportText={handleExportText}
+        onOpenPrintPreview={() => setPrintPreviewOpen(true)}
+        onQuickPrint={() => window.print()}
+        onOpenBackup={() => setBackupModalOpen(true)}
+        onRestoreSnapshot={(snap) => {
+          if (!editor) return;
+          editor.commands.setContent(snap.content, true);
+          updateActiveDoc((d) => ({ ...d, title: snap.title, content: snap.content }), false);
+          notify(`Restored “${snap.label}”`);
+        }}
+        onUpdatePrefs={(patch) => setPrefs((p) => ({ ...p, ...patch }))}
+        onUpdateDocMeta={(patch) =>
+          updateActiveDoc((d) => ({ ...d, metadata: { ...d.metadata, ...patch } }), false)
+        }
+        onUpdatePageSetup={handleUpdatePageSetup}
+        onNotify={notify}
+      />
+
+      <ShareModal
+        open={shareModalOpen}
+        docTitle={activeDoc.title}
+        onClose={() => setShareModalOpen(false)}
+        onNotify={notify}
+      />
+
+      <RestrictEditingModal
+        open={restrictModalOpen}
+        restricted={Boolean(prefs.restrictEditing)}
+        onToggleRestricted={(val) => {
+          setPrefs((p) => ({ ...p, restrictEditing: val }));
+          notify(val ? 'Document locked as Read-Only' : 'Editing unlocked');
+        }}
+        onClose={() => setRestrictModalOpen(false)}
+      />
+
+      <MailMergeModal
+        open={mailMergeOpen}
+        recipients={recipients}
+        previewIndex={mergePreviewIdx}
+        onChangeRecipients={setRecipients}
+        onSetPreviewIndex={setMergePreviewIdx}
+        onInsertField={(fld) => {
+          editor?.chain().focus().insertContent(`«${fld}»`).run();
+          notify(`Inserted «${fld}»`);
+        }}
+        onGenerateMerged={handleGenerateMergedDoc}
+        onClose={() => setMailMergeOpen(false)}
+      />
+
+      <GoToModal
+        open={goToOpen}
+        pageCount={stats.estimatedPages}
+        headings={headings}
+        onJumpPage={handleScrollToPage}
+        onJumpHeading={(pos) => editor?.chain().focus().setTextSelection(pos + 1).scrollIntoView().run()}
+        onClose={() => setGoToOpen(false)}
+      />
+
+      <MacrosModal
+        open={macrosOpen}
+        onRunMacro={handleRunMacro}
+        onClose={() => setMacrosOpen(false)}
+      />
+
+      <AboutWordModal open={aboutOpen} onClose={() => setAboutOpen(false)} />
+
+      <StandaloneInstallGuide
+        open={installGuideOpen}
+        onClose={() => setInstallGuideOpen(false)}
+      />
+
+      <OfflineIndicator />
 
       <Toast message={toast?.message || null} tone={toast?.tone} />
     </div>

@@ -84,7 +84,7 @@ function ThumbButton({
       onClick={onClick}
       className={`min-w-[44px] min-h-[44px] rounded-md inline-flex items-center justify-center shrink-0 transition-colors ${
         active
-          ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa]'
+          ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5]'
           : 'text-[#374151] dark:text-[#cbd5e1] active:bg-[#f0f2f5] dark:active:bg-[#1f2633]'
       } disabled:opacity-35`}
     >
@@ -125,7 +125,7 @@ export function MobileFormatBar({
             aria-expanded={sheetOpen}
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => setSheetOpen(true)}
-            className="min-w-[48px] min-h-[44px] px-2 rounded-md inline-flex items-center justify-center gap-1 bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa] font-semibold text-[13px] shrink-0"
+            className="min-w-[48px] min-h-[44px] px-2 rounded-md inline-flex items-center justify-center gap-1 bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5] font-semibold text-[13px] shrink-0"
           >
             <Type className="w-4 h-4" />
             <span>Aa</span>
@@ -204,7 +204,7 @@ export function MobileFormatBar({
                   aria-label="Bold"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => editor.chain().focus().toggleBold().run()}
-                  className={`h-11 rounded-lg flex items-center justify-center ${editor.isActive('bold') ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa]' : 'bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'}`}
+                  className={`h-11 rounded-lg flex items-center justify-center ${editor.isActive('bold') ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5]' : 'bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'}`}
                 >
                   <Bold className="w-[18px] h-[18px]" strokeWidth={2.5} />
                 </button>
@@ -213,7 +213,7 @@ export function MobileFormatBar({
                   aria-label="Italic"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => editor.chain().focus().toggleItalic().run()}
-                  className={`h-11 rounded-lg flex items-center justify-center ${editor.isActive('italic') ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa]' : 'bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'}`}
+                  className={`h-11 rounded-lg flex items-center justify-center ${editor.isActive('italic') ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5]' : 'bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'}`}
                 >
                   <Italic className="w-[18px] h-[18px]" />
                 </button>
@@ -222,7 +222,7 @@ export function MobileFormatBar({
                   aria-label="Underline"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => editor.chain().focus().toggleUnderline().run()}
-                  className={`h-11 rounded-lg flex items-center justify-center ${editor.isActive('underline') ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa]' : 'bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'}`}
+                  className={`h-11 rounded-lg flex items-center justify-center ${editor.isActive('underline') ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5]' : 'bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'}`}
                 >
                   <Underline className="w-[18px] h-[18px]" />
                 </button>
@@ -231,7 +231,7 @@ export function MobileFormatBar({
                   aria-label="Strikethrough"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => editor.chain().focus().toggleStrike().run()}
-                  className={`h-11 rounded-lg flex items-center justify-center ${editor.isActive('strike') ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa]' : 'bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'}`}
+                  className={`h-11 rounded-lg flex items-center justify-center ${editor.isActive('strike') ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5]' : 'bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'}`}
                 >
                   <Strikethrough className="w-[18px] h-[18px]" />
                 </button>
@@ -240,7 +240,7 @@ export function MobileFormatBar({
                   aria-label="Subscript"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => editor.chain().focus().toggleSubscript().run()}
-                  className={`h-11 rounded-lg flex items-center justify-center ${editor.isActive('subscript') ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa]' : 'bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'}`}
+                  className={`h-11 rounded-lg flex items-center justify-center ${editor.isActive('subscript') ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5]' : 'bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'}`}
                 >
                   <Subscript className="w-4 h-4" />
                 </button>
@@ -249,7 +249,7 @@ export function MobileFormatBar({
                   aria-label="Superscript"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => editor.chain().focus().toggleSuperscript().run()}
-                  className={`h-11 rounded-lg flex items-center justify-center ${editor.isActive('superscript') ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa]' : 'bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'}`}
+                  className={`h-11 rounded-lg flex items-center justify-center ${editor.isActive('superscript') ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5]' : 'bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'}`}
                 >
                   <Superscript className="w-4 h-4" />
                 </button>
@@ -285,7 +285,7 @@ export function MobileFormatBar({
                         onClick={() => applyBlockStyle(editor, opt.id)}
                         className={`w-full min-h-[44px] px-3 rounded-lg flex items-center justify-between text-left ${
                           activeStyle.id === opt.id
-                            ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa]'
+                            ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5]'
                             : 'bg-[#f8f9fb] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'
                         }`}
                       >
@@ -329,7 +329,7 @@ export function MobileFormatBar({
                         onClick={() => editor.chain().focus().setTextAlign(id).run()}
                         className={`h-11 rounded-lg flex items-center justify-center ${
                           editor.isActive({ textAlign: id })
-                            ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa]'
+                            ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5]'
                             : 'bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'
                         }`}
                       >
@@ -343,7 +343,7 @@ export function MobileFormatBar({
                       type="button"
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => editor.chain().focus().toggleBulletList().run()}
-                      className={`h-11 rounded-lg flex items-center justify-center ${editor.isActive('bulletList') ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa]' : 'bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'}`}
+                      className={`h-11 rounded-lg flex items-center justify-center ${editor.isActive('bulletList') ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5]' : 'bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'}`}
                     >
                       <List className="w-4 h-4" />
                     </button>
@@ -351,7 +351,7 @@ export function MobileFormatBar({
                       type="button"
                       onMouseDown={(e) => e.preventDefault()}
                       onClick={() => editor.chain().focus().toggleOrderedList().run()}
-                      className={`h-11 rounded-lg flex items-center justify-center ${editor.isActive('orderedList') ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa]' : 'bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'}`}
+                      className={`h-11 rounded-lg flex items-center justify-center ${editor.isActive('orderedList') ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5]' : 'bg-[#f4f5f7] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4]'}`}
                     >
                       <ListOrdered className="w-4 h-4" />
                     </button>
@@ -487,7 +487,7 @@ export function MobileFormatBar({
                     }}
                     className="h-12 rounded-lg bg-[#f8f9fb] dark:bg-[#0e1117] border border-[#e2e5eb] dark:border-[#262d3b] flex items-center justify-center gap-2 text-[13px] font-medium text-[#141821] dark:text-[#e8ecf4]"
                   >
-                    <Table className="w-4 h-4 text-[#1d4ed8] dark:text-[#60a5fa]" /> Table 3×3
+                    <Table className="w-4 h-4 text-[#1565C0] dark:text-[#60A5FA]" /> Table 3×3
                   </button>
                   <button
                     type="button"

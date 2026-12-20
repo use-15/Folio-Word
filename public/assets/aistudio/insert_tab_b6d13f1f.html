@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insert Tab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B0000',
+        'on-primary': '#FFFFFF',
+        'primary-secondary': '#A61919',
+        'on-primary-secondary': '#FFFFFF',
+        'primary-deep': '#650000',
+        'on-primary-deep': '#FFFFFF',
+        'primary-light': '#FBEAEA',
+        'on-primary-light': '#650000',
+        'secondary': '#1565C0',
+        'on-secondary': '#FFFFFF',
+        'secondary-hover': '#2878C7',
+        'on-secondary-hover': '#FFFFFF',
+        'secondary-light': '#EAF3FC',
+        'on-secondary-light': '#0D3B66',
+        'secondary-deep': '#0D3B66',
+        'on-secondary-deep': '#FFFFFF',
+        'accent': '#FFC107',
+        'on-accent': '#252525',
+        'accent-secondary': '#FFD54F',
+        'on-accent-secondary': '#252525',
+        'accent-light': '#FFF4CC',
+        'on-accent-light': '#3F2E00',
+        'background': '#F3F4F6',
+        'on-background': '#252525',
+        'workspace': '#E8EAED',
+        'on-workspace': '#252525',
+        'surface': '#FFFFFF',
+        'on-surface': '#252525',
+        'surface-muted': '#F8F9FA',
+        'on-surface-muted': '#666666',
+        'text-primary': '#252525',
+        'text-secondary': '#666666',
+        'border': '#D9DDE3',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'doc': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'doc-title': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'doc-h1': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'doc-h2': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'doc-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-xs': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP APPLICATION HEADER -->
+    <header class="bg-primary text-on-primary px-gutter-md py-gutter-xs flex items-center justify-between gap-gutter-md border-b border-primary-deep z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs pr-gutter-sm border-r border-on-primary/20">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-surface text-primary font-headline text-label-lg font-bold">W</span>
+          <span class="font-headline text-title-sm text-on-primary hidden sm:inline">Word</span>
+        </div>
+        <div class="hidden md:flex items-center gap-gutter-xs pr-gutter-sm border-r border-on-primary/20">
+          <span class="font-label text-label-sm text-on-primary/90">AutoSave</span>
+          <button type="button" aria-pressed="true" aria-label="Toggle AutoSave" class="w-8 h-4 rounded-full bg-accent flex items-center justify-end p-0.5"><span class="w-3 h-3 rounded-full bg-on-accent"></span></button>
+        </div>
+        <nav aria-label="Quick Access Toolbar" class="flex items-center gap-0.5">
+          <button type="button" aria-label="Save" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-primary-secondary"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">save</span></button>
+          <button type="button" aria-label="Undo" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-primary-secondary"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">undo</span></button>
+          <button type="button" aria-label="Redo" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-primary-secondary text-on-primary/60"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">redo</span></button>
+          <button type="button" aria-label="Print" class="hidden sm:inline-flex w-7 h-7 items-center justify-center rounded-sm hover:bg-primary-secondary"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">print</span></button>
+        </nav>
+      </div>
+      <div class="flex items-center gap-gutter-md flex-1 max-w-xl justify-center">
+        <span class="font-label text-label-md text-on-primary hidden xl:inline">Neural_Governance_2026.docx</span>
+        <div class="relative flex-1 max-w-xs hidden md:flex items-center">
+          <span class="material-symbols-outlined text-[16px] text-on-primary/80 absolute left-2.5 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Tell me what you want to do..." aria-label="Tell me command search" class="w-full pl-8 pr-3 py-1 bg-primary-deep border border-on-primary/20 rounded-sm font-body text-body-sm text-on-primary placeholder:text-on-primary/70">
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-primary-secondary hover:bg-primary-deep font-label text-label-md"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">comment</span>Comments</button>
+        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1 bg-secondary text-on-secondary hover:bg-secondary-hover rounded-sm font-label text-label-md"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">group_add</span>Share</button>
+        <button type="button" aria-label="User profile" class="w-7 h-7 rounded-full bg-secondary-deep text-on-secondary-deep font-label text-label-sm flex items-center justify-center border border-on-primary/40">ER</button>
+      </div>
+    </header>
+
+    <!-- RIBBON TAB NAVIGATION -->
+    <nav aria-label="Ribbon Tabs" class="bg-surface border-b border-border px-gutter-md flex items-center gap-1 overflow-x-auto">
+      <button type="button" class="px-3 py-1.5 my-1 rounded-sm bg-primary text-on-primary font-label text-label-md">File</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Home</button>
+      <button type="button" aria-current="page" class="px-3 py-2 font-label text-label-md text-primary font-semibold border-b-2 border-primary bg-primary-light/40">Insert</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Draw</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Design</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Layout</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">References</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Mailings</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Review</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">View</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Help</button>
+    </nav>
+
+    <!-- INSERT RIBBON COMMAND PANEL -->
+    <section aria-label="Insert Ribbon Commands" class="bg-surface border-b border-border px-gutter-md py-1.5 flex items-stretch gap-gutter-sm overflow-x-auto relative z-20">
+      <!-- PAGES -->
+      <div class="flex flex-col justify-between pr-gutter-sm border-r border-border shrink-0">
+        <div class="flex items-start gap-1">
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">auto_stories</span><span class="font-label text-label-sm">Cover Page</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">note_add</span><span class="font-label text-label-sm">Blank Page</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">insert_page_break</span><span class="font-label text-label-sm">Page Break</span></button>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary text-center">Pages</span>
+      </div>
+
+      <!-- TABLES (ACTIVE DROPDOWN) -->
+      <div class="flex flex-col justify-between pr-gutter-sm border-r border-border shrink-0">
+        <div class="flex items-start gap-1">
+          <button type="button" aria-expanded="true" class="flex flex-col items-center px-2.5 py-1 rounded-sm bg-primary-light text-on-primary-light border border-primary/25">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">table_chart</span>
+            <span class="font-label text-label-sm font-semibold">Table ▾</span>
+          </button>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary text-center">Tables</span>
+      </div>
+
+      <!-- ILLUSTRATIONS -->
+      <div class="flex flex-col justify-between pr-gutter-sm border-r border-border shrink-0">
+        <div class="flex items-start gap-1">
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">image</span><span class="font-label text-label-sm">Pictures</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">shapes</span><span class="font-label text-label-sm">Shapes</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px] text-accent" aria-hidden="true">hub</span><span class="font-label text-label-sm">SmartArt</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">bar_chart</span><span class="font-label text-label-sm">Chart</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">screenshot_monitor</span><span class="font-label text-label-sm">Screenshot</span></button>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary text-center">Illustrations</span>
+      </div>
+
+      <!-- MEDIA & LINKS -->
+      <div class="flex flex-col justify-between pr-gutter-sm border-r border-border shrink-0">
+        <div class="flex items-start gap-1">
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_display</span><span class="font-label text-label-sm">Online Video</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">link</span><span class="font-label text-label-sm">Link</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span><span class="font-label text-label-sm">Bookmark</span></button>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary text-center">Media &amp; Links</span>
+      </div>
+
+      <!-- HEADER & FOOTER -->
+      <div class="flex flex-col justify-between pr-gutter-sm border-r border-border shrink-0">
+        <div class="flex items-start gap-1">
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">vertical_align_top</span><span class="font-label text-label-sm">Header</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">vertical_align_bottom</span><span class="font-label text-label-sm">Footer</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">tag</span><span class="font-label text-label-sm">Page Number</span></button>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary text-center">Header &amp; Footer</span>
+      </div>
+
+      <!-- TEXT & SYMBOLS -->
+      <div class="flex flex-col justify-between shrink-0">
+        <div class="flex items-start gap-1">
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">text_fields</span><span class="font-label text-label-sm">Text Box</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">functions</span><span class="font-label text-label-sm">Equation</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true" data-original-icon="omega">circle</span><span class="font-label text-label-sm">Symbol</span></button>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary text-center">Text &amp; Symbols</span>
+      </div>
+    </section>
+
+    <!-- WORKSPACE WITH OPEN INSERT TABLE DROPDOWN -->
+    <div class="flex-1 flex bg-workspace relative overflow-hidden">
+      <!-- Floating Insert Table Grid Picker -->
+      <div role="dialog" aria-label="Insert Table Grid" class="absolute top-1 left-48 z-30 bg-surface border border-border rounded shadow-xl p-gutter-md w-64">
+        <div class="font-label text-label-md text-text-primary mb-2 flex items-center justify-between">
+          <span>4 × 3 Table</span>
+          <span class="font-mono text-mono-xs text-primary">Selected</span>
+        </div>
+        <div class="grid grid-cols-8 gap-1 mb-3">
+          <div class="w-5 h-5 border border-primary bg-primary-light"></div><div class="w-5 h-5 border border-primary bg-primary-light"></div><div class="w-5 h-5 border border-primary bg-primary-light"></div><div class="w-5 h-5 border border-primary bg-primary-light"></div><div class="w-5 h-5 border border-border bg-surface"></div><div class="w-5 h-5 border border-border bg-surface"></div><div class="w-5 h-5 border border-border bg-surface"></div><div class="w-5 h-5 border border-border bg-surface"></div>
+          <div class="w-5 h-5 border border-primary bg-primary-light"></div><div class="w-5 h-5 border border-primary bg-primary-light"></div><div class="w-5 h-5 border border-primary bg-primary-light"></div><div class="w-5 h-5 border border-primary bg-primary-light"></div><div class="w-5 h-5 border border-border bg-surface"></div><div class="w-5 h-5 border border-border bg-surface"></div><div class="w-5 h-5 border border-border bg-surface"></div><div class="w-5 h-5 border border-border bg-surface"></div>
+          <div class="w-5 h-5 border border-primary bg-primary-light"></div><div class="w-5 h-5 border border-primary bg-primary-light"></div><div class="w-5 h-5 border border-primary bg-primary-light"></div><div class="w-5 h-5 border border-primary bg-primary-light"></div><div class="w-5 h-5 border border-border bg-surface"></div><div class="w-5 h-5 border border-border bg-surface"></div><div class="w-5 h-5 border border-border bg-surface"></div><div class="w-5 h-5 border border-border bg-surface"></div>
+          <div class="w-5 h-5 border border-border bg-surface"></div><div class="w-5 h-5 border border-border bg-surface"></div><div class="w-5 h-5 border border-border bg-surface"></div><div class="w-5 h-5 border border-border bg-surface"></div><div class="w-5 h-5 border border-border bg-surface"></div><div class="w-5 h-5 border border-border bg-surface"></div><div class="w-5 h-5 border border-border bg-surface"></div><div class="w-5 h-5 border border-border bg-surface"></div>
+        </div>
+        <div class="border-t border-border pt-2 flex flex-col gap-1 font-label text-label-sm text-text-primary">
+          <button type="button" class="text-left px-2 py-1 rounded-sm hover:bg-surface-muted flex items-center gap-2"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">grid_on</span>Insert Table...</button>
+          <button type="button" class="text-left px-2 py-1 rounded-sm hover:bg-surface-muted flex items-center gap-2"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">draw</span>Draw Table</button>
+          <button type="button" class="text-left px-2 py-1 rounded-sm hover:bg-surface-muted flex items-center gap-2"><span class="material-symbols-outlined text-[15px] text-secondary" aria-hidden="true">table_view</span>Excel Spreadsheet</button>
+        </div>
+      </div>
+
+      <!-- DOCUMENT PAPER CANVAS -->
+      <main class="flex-1 overflow-y-auto flex justify-center py-6 px-4">
+        <article class="w-[794px] max-w-full bg-surface border border-border shadow-md px-12 py-12 flex flex-col gap-gutter-md">
+          <h2 class="font-doc text-doc-h1 text-secondary">3. Verification Protocol &amp; Table Insertion</h2>
+          <p class="font-doc text-doc-body text-text-primary">
+            Each regional cluster node validates incoming tensor hashes against the governance policy table before committing inference results.
+          </p>
+          <div class="border-2 border-dashed border-secondary bg-secondary-light/40 rounded-sm p-6 text-center font-label text-label-md text-on-secondary-light">
+            Insertion Cursor — 4 × 3 Table Preview
+          </div>
+          <p class="font-doc text-doc-body text-text-primary">
+            Captions, cross-references, and equations inserted from the ribbon automatically update their numbering sequence across all sections.
+          </p>
+        </article>
+      </main>
+    </div>
+
+    <!-- STATUS BAR -->
+    <footer class="h-7 bg-surface border-t border-border px-gutter-md flex items-center justify-between text-text-secondary font-label text-label-sm">
+      <div class="flex items-center gap-gutter-lg">
+        <span class="font-mono text-mono-xs tabular-nums">Page 2 of 4</span>
+        <span class="font-mono text-mono-xs tabular-nums">1,482 words</span>
+        <span class="hidden sm:inline">English (United Kingdom)</span>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <span class="font-mono text-mono-xs tabular-nums">100%</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

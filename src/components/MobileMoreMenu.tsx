@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { formatSavedTime } from '../lib/storage';
 import type { DocumentStats } from '../types/editor';
+import { PWAInstallMenuItem } from './PWAInstall';
 
 interface MobileMoreMenuProps {
   open: boolean;
@@ -51,6 +52,7 @@ interface MobileMoreMenuProps {
   onOpenCitations?: () => void;
   onOpenCompare?: () => void;
   onOpenBackup?: () => void;
+  onOpenInstallGuide?: () => void;
 }
 
 export function MobileMoreMenu(props: MobileMoreMenuProps) {
@@ -105,6 +107,12 @@ export function MobileMoreMenu(props: MobileMoreMenuProps) {
             <div className="text-[11px] text-[#5c6475] dark:text-[#94a3b8]">Level</div>
           </div>
         </div>
+
+        {props.onOpenInstallGuide && (
+          <PWAInstallMenuItem
+            onOpenGuide={() => closeAnd(props.onOpenInstallGuide!)}
+          />
+        )}
 
         {/* Quick grid */}
         <div className="grid grid-cols-2 gap-1.5 mb-3">
@@ -170,7 +178,7 @@ export function MobileMoreMenu(props: MobileMoreMenuProps) {
           <button
             type="button"
             onClick={() => closeAnd(props.onExportDocx)}
-            className="h-11 px-3 rounded-lg bg-[#1d4ed8] text-white text-[13px] font-medium flex items-center justify-center gap-1.5"
+            className="h-11 px-3 rounded-lg bg-[#8B0000] hover:bg-[#A61919] text-white text-[13px] font-medium flex items-center justify-center gap-1.5"
           >
             <Download className="w-4 h-4" /> Word (.docx)
           </button>
@@ -207,7 +215,7 @@ export function MobileMoreMenu(props: MobileMoreMenuProps) {
               {props.darkMode ? <Sun className="w-4 h-4 text-[#fbbf24]" /> : <Moon className="w-4 h-4 text-[#5c6475]" />}
               Studio appearance
             </span>
-            <span className="text-[#1d4ed8] dark:text-[#60a5fa]">
+            <span className="text-[#1565C0] dark:text-[#60A5FA]">
               {props.darkMode ? 'Dark' : 'Light'}
             </span>
           </button>
@@ -217,7 +225,7 @@ export function MobileMoreMenu(props: MobileMoreMenuProps) {
             className="w-full h-11 px-3 rounded-lg bg-[#f8f9fb] dark:bg-[#0e1117] text-[#141821] dark:text-[#e8ecf4] flex items-center justify-between text-[13px] font-medium"
           >
             <span>Browser spell check</span>
-            <span className={props.spellCheckEnabled ? 'text-[#1d4ed8] dark:text-[#60a5fa]' : 'text-[#5c6475] dark:text-[#94a3b8]'}>
+            <span className={props.spellCheckEnabled ? 'text-[#1565C0] dark:text-[#60A5FA]' : 'text-[#5c6475] dark:text-[#94a3b8]'}>
               {props.spellCheckEnabled ? 'On' : 'Off'}
             </span>
           </button>

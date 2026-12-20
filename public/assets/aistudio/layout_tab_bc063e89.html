@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout Tab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B0000',
+        'on-primary': '#FFFFFF',
+        'primary-secondary': '#A61919',
+        'on-primary-secondary': '#FFFFFF',
+        'primary-deep': '#650000',
+        'on-primary-deep': '#FFFFFF',
+        'primary-light': '#FBEAEA',
+        'on-primary-light': '#650000',
+        'secondary': '#1565C0',
+        'on-secondary': '#FFFFFF',
+        'secondary-hover': '#2878C7',
+        'on-secondary-hover': '#FFFFFF',
+        'secondary-light': '#EAF3FC',
+        'on-secondary-light': '#0D3B66',
+        'secondary-deep': '#0D3B66',
+        'on-secondary-deep': '#FFFFFF',
+        'accent': '#FFC107',
+        'on-accent': '#252525',
+        'accent-secondary': '#FFD54F',
+        'on-accent-secondary': '#252525',
+        'accent-light': '#FFF4CC',
+        'on-accent-light': '#3F2E00',
+        'background': '#F3F4F6',
+        'on-background': '#252525',
+        'workspace': '#E8EAED',
+        'on-workspace': '#252525',
+        'surface': '#FFFFFF',
+        'on-surface': '#252525',
+        'surface-muted': '#F8F9FA',
+        'on-surface-muted': '#666666',
+        'text-primary': '#252525',
+        'text-secondary': '#666666',
+        'border': '#D9DDE3',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'doc': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'doc-title': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'doc-h1': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'doc-h2': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'doc-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-xs': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP APPLICATION HEADER -->
+    <header class="bg-primary text-on-primary px-gutter-md py-gutter-xs flex items-center justify-between gap-gutter-md border-b border-primary-deep">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs pr-gutter-sm border-r border-on-primary/20">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-surface text-primary font-headline text-label-lg font-bold">W</span>
+          <span class="font-headline text-title-sm text-on-primary hidden sm:inline">Word</span>
+        </div>
+        <nav aria-label="Quick Access Toolbar" class="flex items-center gap-0.5">
+          <button type="button" aria-label="Save" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-primary-secondary"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">save</span></button>
+          <button type="button" aria-label="Undo" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-primary-secondary"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">undo</span></button>
+          <button type="button" aria-label="Redo" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-primary-secondary"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">redo</span></button>
+        </nav>
+      </div>
+      <span class="font-label text-label-md text-on-primary">Neural_Governance_2026.docx</span>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1 bg-secondary text-on-secondary hover:bg-secondary-hover rounded-sm font-label text-label-md"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">group_add</span>Share</button>
+        <button type="button" aria-label="User profile" class="w-7 h-7 rounded-full bg-secondary-deep text-on-secondary-deep font-label text-label-sm flex items-center justify-center border border-on-primary/40">ER</button>
+      </div>
+    </header>
+
+    <!-- RIBBON TAB NAVIGATION -->
+    <nav aria-label="Ribbon Tabs" class="bg-surface border-b border-border px-gutter-md flex items-center gap-1 overflow-x-auto">
+      <button type="button" class="px-3 py-1.5 my-1 rounded-sm bg-primary text-on-primary font-label text-label-md">File</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Home</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Insert</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Draw</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Design</button>
+      <button type="button" aria-current="page" class="px-3 py-2 font-label text-label-md text-primary font-semibold border-b-2 border-primary bg-primary-light/40">Layout</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">References</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Mailings</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Review</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">View</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Help</button>
+    </nav>
+
+    <!-- LAYOUT RIBBON COMMAND PANEL -->
+    <section aria-label="Layout Ribbon Commands" class="bg-surface border-b border-border px-gutter-md py-1.5 flex items-stretch gap-gutter-sm overflow-x-auto">
+      <!-- PAGE SETUP -->
+      <div class="flex flex-col justify-between pr-gutter-sm border-r border-border shrink-0">
+        <div class="flex items-center gap-1">
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">margin</span><span class="font-label text-label-sm">Margins</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">screen_rotation</span><span class="font-label text-label-sm">Orientation</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">aspect_ratio</span><span class="font-label text-label-sm">Size (A4)</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_column_2</span><span class="font-label text-label-sm">Columns</span></button>
+          <div class="flex flex-col gap-0.5 pl-1">
+            <button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm hover:bg-background font-label text-label-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">insert_page_break</span>Breaks</button>
+            <button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm hover:bg-background font-label text-label-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">format_list_numbered</span>Line Numbers</button>
+            <button type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm hover:bg-background font-label text-label-sm"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">horizontal_rule</span>Hyphenation</button>
+          </div>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary text-center">Page Setup</span>
+      </div>
+
+      <!-- PARAGRAPH INDENT & SPACING -->
+      <div class="flex flex-col justify-between pr-gutter-sm border-r border-border shrink-0">
+        <div class="grid grid-cols-2 gap-x-3 gap-y-1 py-1">
+          <div class="flex items-center gap-1">
+            <span class="font-label text-label-sm text-text-secondary w-12">Left:</span>
+            <input type="text" value="0.0 in" aria-label="Left indent" class="w-16 h-6 px-1.5 border border-border rounded-sm font-mono text-mono-xs tabular-nums">
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="font-label text-label-sm text-text-secondary w-12">Before:</span>
+            <input type="text" value="0 pt" aria-label="Spacing before" class="w-16 h-6 px-1.5 border border-border rounded-sm font-mono text-mono-xs tabular-nums">
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="font-label text-label-sm text-text-secondary w-12">Right:</span>
+            <input type="text" value="0.0 in" aria-label="Right indent" class="w-16 h-6 px-1.5 border border-border rounded-sm font-mono text-mono-xs tabular-nums">
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="font-label text-label-sm text-text-secondary w-12">After:</span>
+            <input type="text" value="8 pt" aria-label="Spacing after" class="w-16 h-6 px-1.5 border border-border rounded-sm font-mono text-mono-xs tabular-nums">
+          </div>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary text-center">Paragraph</span>
+      </div>
+
+      <!-- ARRANGE -->
+      <div class="flex flex-col justify-between shrink-0">
+        <div class="flex items-center gap-1">
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">position_top_right</span><span class="font-label text-label-sm">Position</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">wrap_text</span><span class="font-label text-label-sm">Wrap Text</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">flip_to_front</span><span class="font-label text-label-sm">Bring Forward</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">layers</span><span class="font-label text-label-sm">Selection Pane</span></button>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary text-center">Arrange</span>
+      </div>
+    </section>
+
+    <!-- WORKSPACE WITH PAGE SETUP DIALOG -->
+    <div class="flex-1 flex bg-workspace relative overflow-hidden">
+      <main class="flex-1 overflow-y-auto flex justify-center py-6 px-4">
+        <article class="w-[794px] max-w-full bg-surface border border-border shadow-md px-12 py-12 grid grid-cols-2 gap-gutter-xl">
+          <div>
+            <h2 class="font-doc text-doc-h2 text-secondary mb-2">Two-Column Academic Layout</h2>
+            <p class="font-doc text-doc-body text-text-primary">
+              Multi-column layouts improve scannability for dense scientific publications and technical briefs while honoring gutter and margin constraints.
+            </p>
+          </div>
+          <div>
+            <h2 class="font-doc text-doc-h2 text-secondary mb-2">Margin &amp; Grid Precision</h2>
+            <p class="font-doc text-doc-body text-text-primary">
+              Page Setup settings update both the on-screen paper dimensions and the paginated print/PDF output pipeline.
+            </p>
+          </div>
+        </article>
+      </main>
+
+      <!-- RIGHT PAGE SETUP PANEL / DIALOG -->
+      <aside aria-label="Page Setup Dialog" class="w-80 bg-surface border-l border-border shadow-lg flex flex-col shrink-0">
+        <div class="px-gutter-md py-gutter-sm border-b border-border bg-surface-muted flex items-center justify-between">
+          <h2 class="font-headline text-title-sm text-text-primary">Page Setup</h2>
+          <span class="font-mono text-mono-xs text-secondary">A4 · Portrait</span>
+        </div>
+        <div class="p-gutter-md flex flex-col gap-gutter-lg overflow-y-auto flex-1">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-text-primary">Paper Size</span>
+            <select aria-label="Paper Size" class="px-2.5 py-1.5 border border-border rounded-sm font-body text-body-sm">
+              <option selected>A4 (210 × 297 mm)</option>
+              <option>A3 (297 × 420 mm)</option>
+              <option>Letter (8.5 × 11 in)</option>
+              <option>Legal (8.5 × 14 in)</option>
+              <option>Custom Size...</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-text-primary">Orientation</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" class="py-2 px-3 border-2 border-primary bg-primary-light/40 text-primary rounded-sm font-label text-label-sm flex items-center justify-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">crop_portrait</span>Portrait
+              </button>
+              <button type="button" class="py-2 px-3 border border-border bg-surface text-text-primary rounded-sm font-label text-label-sm flex items-center justify-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">crop_landscape</span>Landscape
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-text-primary">Margins (mm)</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-text-secondary">Top</span><input type="number" value="25" class="px-2 py-1 border border-border rounded-sm font-mono text-mono-xs tabular-nums"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-text-secondary">Bottom</span><input type="number" value="25" class="px-2 py-1 border border-border rounded-sm font-mono text-mono-xs tabular-nums"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-text-secondary">Left</span><input type="number" value="25" class="px-2 py-1 border border-border rounded-sm font-mono text-mono-xs tabular-nums"></label>
+              <label class="flex flex-col gap-1"><span class="font-label text-label-sm text-text-secondary">Right</span><input type="number" value="25" class="px-2 py-1 border border-border rounded-sm font-mono text-mono-xs tabular-nums"></label>
+            </div>
+          </div>
+        </div>
+        <div class="p-gutter-md border-t border-border bg-surface-muted flex justify-end gap-gutter-sm">
+          <button type="button" class="px-3 py-1.5 border border-border bg-surface rounded-sm font-label text-label-md">Cancel</button>
+          <button type="button" class="px-3 py-1.5 bg-primary text-on-primary rounded-sm font-label text-label-md hover:bg-primary-secondary">Apply Layout</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- STATUS BAR -->
+    <footer class="h-7 bg-surface border-t border-border px-gutter-md flex items-center justify-between text-text-secondary font-label text-label-sm">
+      <span class="font-mono text-mono-xs tabular-nums">Page 1 of 4 · A4 Portrait</span>
+      <span class="font-mono text-mono-xs tabular-nums">100%</span>
+    </footer>
+
+  </div>
+
+
+</body></html>

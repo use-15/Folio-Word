@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="108" fill="#8B0000"/>
+  <!-- Soft subtle depth card -->
+  <rect x="116" y="76" width="280" height="360" rx="28" fill="#650000" opacity="0.55"/>
+  <!-- Main crisp document sheet -->
+  <path d="M128 84h184l72 72v256a24 24 0 0 1-24 24H128a24 24 0 0 1-24-24V108a24 24 0 0 1 24-24z" fill="#FFFFFF"/>
+  <!-- Folded corner -->
+  <path d="M312 84l72 72h-48a24 24 0 0 1-24-24V84z" fill="#E8EAED"/>
+  <!-- Yellow top accent stripe -->
+  <rect x="148" y="132" width="124" height="16" rx="8" fill="#FFC107"/>
+  <!-- Blue secondary document lines -->
+  <rect x="148" y="176" width="188" height="14" rx="7" fill="#1565C0" opacity="0.88"/>
+  <rect x="148" y="208" width="152" height="12" rx="6" fill="#CBD5E1"/>
+  <!-- Bold W badge -->
+  <rect x="148" y="256" width="192" height="136" rx="20" fill="#8B0000"/>
+  <path d="M180 288h22l18 70 18-62h16l18 62 18-70h22l-28 96h-22l-16-54-16 54h-22l-28-96z" fill="#FFFFFF"/>
+</svg>

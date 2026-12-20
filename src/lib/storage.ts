@@ -52,7 +52,10 @@ export function normalizeDocument(raw: Partial<FolioDocument>): FolioDocument {
     footnotes: Array.isArray(raw.footnotes) ? raw.footnotes : [],
     citations: Array.isArray(raw.citations) ? raw.citations : [],
     citationStyle:
-      raw.citationStyle === 'MLA' || raw.citationStyle === 'Chicago'
+      raw.citationStyle === 'MLA' ||
+      raw.citationStyle === 'Chicago' ||
+      raw.citationStyle === 'IEEE' ||
+      raw.citationStyle === 'Harvard'
         ? raw.citationStyle
         : 'APA',
     metadata: {
@@ -86,7 +89,7 @@ export function createWelcomeDocument(): FolioDocument {
   const now = Date.now();
   return normalizeDocument({
     id: 'doc-welcome',
-    title: 'Folio Complete Writing Studio',
+    title: 'Adaptive Transformer Efficiency — Research Paper',
     content: DEFAULT_WELCOME_CONTENT,
     createdAt: now,
     updatedAt: now,
@@ -94,7 +97,7 @@ export function createWelcomeDocument(): FolioDocument {
       author: 'Local Author',
       language: 'en-US',
       starred: true,
-      tags: ['Guide'],
+      tags: ['Research', 'A4'],
       createdAt: now,
       updatedAt: now,
     },
@@ -201,18 +204,25 @@ export function loadPreferences(): EditorPreferences {
     activeTab: 'home',
     zoom: 1,
     viewMode: 'page',
+    docViewMode: 'print',
+    pageMovement: 'vertical',
     spellCheckEnabled: true,
     showRuler: true,
+    showGridlines: false,
     showFormattingMarks: false,
     smartTypography: true,
+    autoSave: true,
     darkMode: false,
     ribbonCollapsed: false,
     showThumbnails: false,
     trackChanges: false,
-    recentFonts: ['DM Sans', 'Lora', 'Plus Jakarta Sans'],
+    markupMode: 'all',
+    restrictEditing: false,
+    recentFonts: ['Arial', 'DM Sans', 'Lora', 'Source Serif 4'],
     language: 'en-US',
-    customDictionary: ['Folio', 'OOXML', 'ProseMirror', 'Tiptap'],
+    customDictionary: ['Transformer', 'OOXML', 'ProseMirror', 'Tiptap', 'NLP'],
     ignoredWords: [],
+    qatItems: ['save', 'undo', 'redo', 'print', 'quickPrint', 'open', 'new'],
   };
   try {
     const raw = window.localStorage.getItem(PREFS_KEY);
@@ -222,20 +232,27 @@ export function loadPreferences(): EditorPreferences {
       activeTab: parsed.activeTab || 'home',
       zoom: typeof parsed.zoom === 'number' && parsed.zoom >= 0.5 && parsed.zoom <= 2 ? parsed.zoom : 1,
       viewMode: parsed.viewMode === 'web' ? 'web' : 'page',
+      docViewMode: parsed.docViewMode || (parsed.viewMode === 'web' ? 'web' : 'print'),
+      pageMovement: parsed.pageMovement === 'sideToSide' ? 'sideToSide' : 'vertical',
       spellCheckEnabled: typeof parsed.spellCheckEnabled === 'boolean' ? parsed.spellCheckEnabled : true,
       showRuler: typeof parsed.showRuler === 'boolean' ? parsed.showRuler : true,
+      showGridlines: Boolean(parsed.showGridlines),
       showFormattingMarks: Boolean(parsed.showFormattingMarks),
       smartTypography: typeof parsed.smartTypography === 'boolean' ? parsed.smartTypography : true,
+      autoSave: parsed.autoSave !== false,
       darkMode: Boolean(parsed.darkMode),
       ribbonCollapsed: Boolean(parsed.ribbonCollapsed),
       showThumbnails: Boolean(parsed.showThumbnails),
       trackChanges: Boolean(parsed.trackChanges),
+      markupMode: parsed.markupMode || 'all',
+      restrictEditing: Boolean(parsed.restrictEditing),
       recentFonts: Array.isArray(parsed.recentFonts) ? parsed.recentFonts : fallback.recentFonts,
       language: typeof parsed.language === 'string' ? parsed.language : 'en-US',
       customDictionary: Array.isArray(parsed.customDictionary)
         ? parsed.customDictionary
         : fallback.customDictionary,
       ignoredWords: Array.isArray(parsed.ignoredWords) ? parsed.ignoredWords : [],
+      qatItems: Array.isArray(parsed.qatItems) ? parsed.qatItems : fallback.qatItems,
     };
   } catch {
     return fallback;
@@ -258,7 +275,12 @@ function countSyllables(word: string): number {
   return matches ? Math.max(1, matches.length) : 1;
 }
 
-export function computeDocumentStats(plainText: string, proseHeightPx = 0): DocumentStats {
+export function computeDocumentStats(
+  plainText: string,
+  proseHeightPx = 0,
+  printablePageHeightPx = 960,
+  pageBreakCount = 0,
+): DocumentStats {
   const normalized = plainText.replace(/\u200B/g, '');
   const trimmed = normalized.trim();
   const wordList = trimmed ? trimmed.split(/\s+/).filter(Boolean) : [];
@@ -282,9 +304,13 @@ export function computeDocumentStats(plainText: string, proseHeightPx = 0): Docu
     readingGrade = clamped >= 13 ? 'College' : `Grade ${clamped}`;
   }
 
-  const pagesByHeight = proseHeightPx > 0 ? Math.ceil(proseHeightPx / 960) : 1;
-  const pagesByWords = words > 0 ? Math.ceil(words / 420) : 1;
-  const estimatedPages = Math.max(1, pagesByHeight, pagesByWords);
+  const safePageHeight = Math.max(240, printablePageHeightPx || 960);
+  const pagesByHeight = proseHeightPx > 0 ? Math.ceil(proseHeightPx / safePageHeight) : 1;
+  const pagesByBreaks = Math.max(1, pageBreakCount + 1);
+  // Scale word density estimate roughly with paper printable area relative to standard Letter (~912px)
+  const wordsPerPage = Math.max(120, Math.round(420 * (safePageHeight / 912)));
+  const pagesByWords = words > 0 ? Math.ceil(words / wordsPerPage) : 1;
+  const estimatedPages = Math.max(1, pagesByHeight, pagesByBreaks, pagesByWords);
 
   return {
     words,

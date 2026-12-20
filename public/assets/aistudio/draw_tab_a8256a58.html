@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Draw Tab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B0000',
+        'on-primary': '#FFFFFF',
+        'primary-secondary': '#A61919',
+        'on-primary-secondary': '#FFFFFF',
+        'primary-deep': '#650000',
+        'on-primary-deep': '#FFFFFF',
+        'primary-light': '#FBEAEA',
+        'on-primary-light': '#650000',
+        'secondary': '#1565C0',
+        'on-secondary': '#FFFFFF',
+        'secondary-hover': '#2878C7',
+        'on-secondary-hover': '#FFFFFF',
+        'secondary-light': '#EAF3FC',
+        'on-secondary-light': '#0D3B66',
+        'secondary-deep': '#0D3B66',
+        'on-secondary-deep': '#FFFFFF',
+        'accent': '#FFC107',
+        'on-accent': '#252525',
+        'accent-secondary': '#FFD54F',
+        'on-accent-secondary': '#252525',
+        'accent-light': '#FFF4CC',
+        'on-accent-light': '#3F2E00',
+        'background': '#F3F4F6',
+        'on-background': '#252525',
+        'workspace': '#E8EAED',
+        'on-workspace': '#252525',
+        'surface': '#FFFFFF',
+        'on-surface': '#252525',
+        'surface-muted': '#F8F9FA',
+        'on-surface-muted': '#666666',
+        'text-primary': '#252525',
+        'text-secondary': '#666666',
+        'border': '#D9DDE3',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'doc': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'doc-title': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'doc-h1': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'doc-h2': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'doc-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-xs': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP APPLICATION HEADER -->
+    <header class="bg-primary text-on-primary px-gutter-md py-gutter-xs flex items-center justify-between gap-gutter-md border-b border-primary-deep">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs pr-gutter-sm border-r border-on-primary/20">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-surface text-primary font-headline text-label-lg font-bold">W</span>
+          <span class="font-headline text-title-sm text-on-primary hidden sm:inline">Word</span>
+        </div>
+        <nav aria-label="Quick Access Toolbar" class="flex items-center gap-0.5">
+          <button type="button" aria-label="Save" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-primary-secondary"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">save</span></button>
+          <button type="button" aria-label="Undo" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-primary-secondary"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">undo</span></button>
+          <button type="button" aria-label="Redo" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-primary-secondary"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">redo</span></button>
+        </nav>
+      </div>
+      <span class="font-label text-label-md text-on-primary">Neural_Governance_2026.docx — Ink Annotation Mode</span>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1 bg-secondary text-on-secondary hover:bg-secondary-hover rounded-sm font-label text-label-md"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">group_add</span>Share</button>
+        <button type="button" aria-label="User profile" class="w-7 h-7 rounded-full bg-secondary-deep text-on-secondary-deep font-label text-label-sm flex items-center justify-center border border-on-primary/40">ER</button>
+      </div>
+    </header>
+
+    <!-- RIBBON TAB NAVIGATION -->
+    <nav aria-label="Ribbon Tabs" class="bg-surface border-b border-border px-gutter-md flex items-center gap-1 overflow-x-auto">
+      <button type="button" class="px-3 py-1.5 my-1 rounded-sm bg-primary text-on-primary font-label text-label-md">File</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Home</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Insert</button>
+      <button type="button" aria-current="page" class="px-3 py-2 font-label text-label-md text-primary font-semibold border-b-2 border-primary bg-primary-light/40">Draw</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Design</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Layout</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">References</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Mailings</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Review</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">View</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary">Help</button>
+    </nav>
+
+    <!-- DRAW RIBBON COMMAND PANEL -->
+    <section aria-label="Draw Ribbon Commands" class="bg-surface border-b border-border px-gutter-md py-1.5 flex items-stretch gap-gutter-sm overflow-x-auto">
+      <!-- DRAWING TOOLS -->
+      <div class="flex flex-col justify-between pr-gutter-sm border-r border-border shrink-0">
+        <div class="flex items-center gap-1">
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_selector_tool</span><span class="font-label text-label-sm">Select</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">lasso_select</span><span class="font-label text-label-sm">Lasso</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">ink_eraser</span><span class="font-label text-label-sm">Eraser</span></button>
+          <button type="button" aria-pressed="true" class="flex flex-col items-center px-2.5 py-1 rounded-sm bg-primary-light text-on-primary-light border border-primary/30"><span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">stylus_note</span><span class="font-label text-label-sm font-semibold">Red Pen</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">edit</span><span class="font-label text-label-sm">Blue Pencil</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px] text-accent" aria-hidden="true">ink_highlighter</span><span class="font-label text-label-sm">Highlighter</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">straighten</span><span class="font-label text-label-sm">Ruler</span></button>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary text-center">Drawing Tools</span>
+      </div>
+
+      <!-- PEN SETTINGS -->
+      <div class="flex flex-col justify-between pr-gutter-sm border-r border-border shrink-0">
+        <div class="flex items-center gap-gutter-md py-1">
+          <div class="flex items-center gap-1.5">
+            <span class="font-label text-label-sm text-text-secondary">Colour:</span>
+            <button type="button" aria-label="Dark Red Ink" class="w-5 h-5 rounded-full bg-primary border-2 border-text-primary"></button>
+            <button type="button" aria-label="Blue Ink" class="w-5 h-5 rounded-full bg-secondary border border-border"></button>
+            <button type="button" aria-label="Yellow Highlighter" class="w-5 h-5 rounded-full bg-accent border border-border"></button>
+            <button type="button" aria-label="Black Ink" class="w-5 h-5 rounded-full bg-text-primary border border-border"></button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-label text-label-sm text-text-secondary">Thickness:</span>
+            <select aria-label="Pen Thickness" class="h-7 px-2 py-0 text-body-sm border border-border rounded-sm bg-surface font-mono tabular-nums">
+              <option>0.5 mm</option>
+              <option selected>1.5 mm</option>
+              <option>3.0 mm</option>
+            </select>
+          </div>
+          <button type="button" class="px-2 py-1 border border-border rounded-sm hover:bg-background font-label text-label-sm inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+            Add Pen
+          </button>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary text-center">Pen Settings</span>
+      </div>
+
+      <!-- DRAWING ACTIONS -->
+      <div class="flex flex-col justify-between shrink-0">
+        <div class="flex items-center gap-1">
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">category</span><span class="font-label text-label-sm">Ink to Shape</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">text_fields</span><span class="font-label text-label-sm">Ink to Text</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">replay</span><span class="font-label text-label-sm">Ink Replay</span></button>
+          <button type="button" class="flex flex-col items-center px-2 py-1 rounded-sm hover:bg-background"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">touch_app</span><span class="font-label text-label-sm">Draw with Touch</span></button>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary text-center">Convert &amp; Replay</span>
+      </div>
+    </section>
+
+    <!-- FREEHAND ANNOTATION WORKSPACE -->
+    <main class="flex-1 bg-workspace overflow-y-auto flex justify-center py-6 px-4">
+      <article class="w-[794px] max-w-full bg-surface border border-border shadow-md px-12 py-12 relative">
+        <h2 class="font-doc text-doc-h1 text-secondary mb-3">2. Empirical Benchmarks (Annotated Draft)</h2>
+        <p class="font-doc text-doc-body text-text-primary mb-4">
+          Latency measurements across multi-region clusters demonstrate that <span class="bg-accent-light px-1 rounded-sm">asynchronous ledger commits</span> preserve throughput under peak load.
+        </p>
+
+        <!-- Embedded Ink Annotation Layer (SVG) -->
+        <div class="border border-border rounded-sm p-6 bg-surface relative my-4">
+          <svg viewBox="0 0 640 160" class="w-full h-40" aria-label="Freehand ink annotation diagram">
+            <rect x="24" y="30" width="150" height="60" rx="6" fill="none" stroke="#8B0000" stroke-width="2.5"></rect>
+            <text x="52" y="65" fill="#252525" font-family="Inter, sans-serif" font-size="13" font-weight="600">Edge Node A</text>
+            <path d="M180 60 Q250 35 315 60" fill="none" stroke="#1565C0" stroke-width="2.5" stroke-dasharray="6 4"></path>
+            <rect x="325" y="30" width="170" height="60" rx="6" fill="none" stroke="#1565C0" stroke-width="2.5"></rect>
+            <text x="348" y="65" fill="#252525" font-family="Inter, sans-serif" font-size="13" font-weight="600">Audit Ledger Cluster</text>
+            <path d="M510 45 C540 30, 560 75, 595 55" fill="none" stroke="#FFC107" stroke-width="6" stroke-linecap="round" opacity="0.7"></path>
+            <text x="515" y="105" fill="#8B0000" font-family="Inter, sans-serif" font-size="12" font-style="italic">Check p99 sync!</text>
+          </svg>
+        </div>
+
+        <p class="font-doc text-doc-body text-text-primary">
+          Use <strong>Ink to Shape</strong> to convert hand-drawn topology sketches directly into editable vector diagrams.
+        </p>
+      </article>
+    </main>
+
+    <!-- STATUS BAR -->
+    <footer class="h-7 bg-surface border-t border-border px-gutter-md flex items-center justify-between text-text-secondary font-label text-label-sm">
+      <div class="flex items-center gap-gutter-lg">
+        <span class="font-mono text-mono-xs tabular-nums">Page 2 of 4</span>
+        <span class="font-mono text-mono-xs tabular-nums">Ink Layer: Active</span>
+      </div>
+      <span class="font-mono text-mono-xs tabular-nums">100%</span>
+    </footer>
+
+  </div>
+
+
+</body></html>

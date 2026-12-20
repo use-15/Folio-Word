@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Print Preview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B0000',
+        'on-primary': '#FFFFFF',
+        'primary-secondary': '#A61919',
+        'on-primary-secondary': '#FFFFFF',
+        'primary-deep': '#650000',
+        'on-primary-deep': '#FFFFFF',
+        'primary-light': '#FBEAEA',
+        'on-primary-light': '#650000',
+        'secondary': '#1565C0',
+        'on-secondary': '#FFFFFF',
+        'secondary-hover': '#2878C7',
+        'on-secondary-hover': '#FFFFFF',
+        'secondary-light': '#EAF3FC',
+        'on-secondary-light': '#0D3B66',
+        'secondary-deep': '#0D3B66',
+        'on-secondary-deep': '#FFFFFF',
+        'accent': '#FFC107',
+        'on-accent': '#252525',
+        'accent-secondary': '#FFD54F',
+        'on-accent-secondary': '#252525',
+        'accent-light': '#FFF4CC',
+        'on-accent-light': '#3F2E00',
+        'background': '#F3F4F6',
+        'on-background': '#252525',
+        'workspace': '#E8EAED',
+        'on-workspace': '#252525',
+        'surface': '#FFFFFF',
+        'on-surface': '#252525',
+        'surface-muted': '#F8F9FA',
+        'on-surface-muted': '#666666',
+        'text-primary': '#252525',
+        'text-secondary': '#666666',
+        'border': '#D9DDE3',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'doc': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'doc-title': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'doc-h1': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'doc-h2': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'doc-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-xs': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- LEFT BACKSTAGE RAIL -->
+    <aside aria-label="Backstage Navigation" class="w-48 bg-primary text-on-primary flex flex-col shrink-0 border-r border-primary-deep">
+      <div class="p-gutter-md flex items-center gap-gutter-sm border-b border-on-primary/15">
+        <button type="button" aria-label="Back" class="w-8 h-8 rounded-full border border-on-primary/40 inline-flex items-center justify-center hover:bg-primary-secondary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        </button>
+        <span class="font-headline text-title-sm text-on-primary">Back</span>
+      </div>
+      <nav class="py-gutter-sm flex flex-col gap-0.5">
+        <button type="button" class="px-gutter-lg py-2 text-left font-label text-label-md text-on-primary/85 hover:bg-primary-secondary">Info</button>
+        <button type="button" class="px-gutter-lg py-2 text-left font-label text-label-md text-on-primary/85 hover:bg-primary-secondary">Save</button>
+        <button type="button" aria-current="page" class="px-gutter-lg py-2 text-left font-label text-label-md bg-primary-deep border-l-4 border-accent text-on-primary font-semibold">Print</button>
+        <button type="button" class="px-gutter-lg py-2 text-left font-label text-label-md text-on-primary/85 hover:bg-primary-secondary">Share</button>
+        <button type="button" class="px-gutter-lg py-2 text-left font-label text-label-md text-on-primary/85 hover:bg-primary-secondary">Export</button>
+      </nav>
+    </aside>
+
+    <!-- PRINT SETTINGS COLUMN -->
+    <section aria-label="Print Settings" class="w-80 bg-surface border-r border-border p-gutter-lg flex flex-col gap-gutter-lg shrink-0 overflow-y-auto">
+      <h1 class="font-headline text-headline-lg text-text-primary">Print</h1>
+
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" class="px-5 py-3 bg-primary text-on-primary hover:bg-primary-secondary rounded-sm font-label text-label-lg inline-flex flex-col items-center gap-1 shadow-sm">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">print</span>
+          <span>Print</span>
+        </button>
+        <label class="flex flex-col gap-1 flex-1">
+          <span class="font-label text-label-md text-text-secondary">Copies</span>
+          <input type="number" value="1" min="1" class="px-3 py-1.5 border border-border rounded-sm font-mono text-body-md tabular-nums">
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm border-t border-border pt-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-text-primary">Printer</span>
+          <select class="px-2.5 py-2 border border-border rounded-sm font-body text-body-sm bg-surface">
+            <option selected>Microsoft Print to PDF (Ready)</option>
+            <option>HP LaserJet Pro M404dn</option>
+            <option>Canon Office Cloud Print</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm border-t border-border pt-gutter-md">
+        <span class="font-label text-label-md text-text-primary">Settings</span>
+        <select aria-label="Page Range" class="px-2.5 py-2 border border-border rounded-sm font-body text-body-sm bg-surface">
+          <option selected>Print All Pages (1–4)</option>
+          <option>Print Current Page</option>
+          <option>Custom Range</option>
+        </select>
+        <select aria-label="Sided" class="px-2.5 py-2 border border-border rounded-sm font-body text-body-sm bg-surface">
+          <option selected>Print One Sided</option>
+          <option>Print on Both Sides (Flip Long Edge)</option>
+        </select>
+        <select aria-label="Orientation" class="px-2.5 py-2 border border-border rounded-sm font-body text-body-sm bg-surface">
+          <option selected>Portrait Orientation</option>
+          <option>Landscape Orientation</option>
+        </select>
+        <select aria-label="Paper Size" class="px-2.5 py-2 border border-border rounded-sm font-body text-body-sm bg-surface">
+          <option selected>A4 (210 × 297 mm)</option>
+          <option>Letter (8.5 × 11 in)</option>
+        </select>
+        <select aria-label="Margins" class="px-2.5 py-2 border border-border rounded-sm font-body text-body-sm bg-surface">
+          <option selected>Normal Margins (25.4 mm)</option>
+          <option>Narrow Margins (12.7 mm)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- LIVE PRINT PREVIEW CANVAS -->
+    <main class="flex-1 bg-workspace flex flex-col items-center justify-between p-gutter-xl overflow-y-auto">
+      <div class="w-[620px] max-w-full bg-surface border border-border shadow-lg p-12 flex flex-col gap-gutter-md">
+        <h2 class="font-doc text-doc-h1 text-text-primary">Distributed Neural Computing &amp; Enterprise Governance</h2>
+        <p class="font-doc text-body-sm text-secondary">Dr. Elena Rostova · Manuscript v4.2</p>
+        <hr class="border-border">
+        <h3 class="font-doc text-doc-h2 text-secondary">1. Executive Summary</h3>
+        <p class="font-doc text-body-sm text-text-primary leading-relaxed">
+          Modern enterprise inference pipelines require verifiable execution guarantees across heterogeneous compute nodes. By combining cryptographic state attestation with low-overhead telemetry, organizations can audit model outputs without degrading tail latency.
+        </p>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBuzzI3PD3rgJ713BN-tTZFsYAyD_0GQkXdK5aveF-VVWNd2Mq82l1hl1vTNH3pTAdOqQCG-R2WQU6B3XPdCntXtAuEc4U1YX0om1FVVxjS4qsl-Fs5OeeCu-95b_vTi05AwbWKX3zSDvA-ZxHOu89dp1anAfp-WHqJUfMC2gJreFpLywfOWvucd5zIm9-RkoItpX48eB1hyCOCajCQIjwkBdZi4OVjBJFHDkbeH6zA9mITf5scJsxZBLqMfoHHvEttJg0" alt="Architecture diagram preview" class="w-full h-36 object-contain border border-border rounded-sm p-2">
+        <div class="mt-auto pt-4 border-t border-border flex justify-between font-mono text-mono-xs text-text-secondary">
+          <span>Neural_Governance_2026.docx</span>
+          <span>Page 1 of 4</span>
+        </div>
+      </div>
+
+      <!-- PREVIEW PAGINATION BAR -->
+      <div class="mt-4 bg-surface border border-border rounded px-4 py-1.5 flex items-center gap-gutter-md shadow-sm">
+        <button type="button" aria-label="Previous Page" class="p-1 hover:bg-background rounded-sm"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span></button>
+        <span class="font-mono text-mono-xs tabular-nums">Page 1 of 4</span>
+        <button type="button" aria-label="Next Page" class="p-1 hover:bg-background rounded-sm"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span></button>
+        <span class="w-px h-4 bg-border"></span>
+        <span class="font-mono text-mono-xs tabular-nums">78% Fit</span>
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

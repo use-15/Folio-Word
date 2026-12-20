@@ -178,8 +178,8 @@ export function FindReplaceBar({ editor, open, onClose, onNotify }: FindReplaceB
           onClick={() => setMatchCase((v) => !v)}
           className={`h-8 px-2 rounded-md text-[11.5px] font-medium border transition-colors ${
             matchCase
-              ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa] border-[#bfdbfe] dark:border-[#3b82f6]/40'
-              : 'bg-white dark:bg-[#0e1117] text-[#5c6475] dark:text-[#94a3b8] border-[#e2e5eb] dark:border-[#262d3b] hover:text-[#141821] dark:hover:text-[#e8ecf4]'
+              ? 'bg-[#EAF3FC] dark:bg-[#1E2E45] text-[#1565C0] dark:text-[#60A5FA] border-[#1565C0]/40'
+              : 'bg-white dark:bg-[#14161A] text-[#666666] dark:text-[#9AA3B2] border-[#D9DDE3] dark:border-[#2A2F3A] hover:text-[#252525] dark:hover:text-[#ECEEF2]'
           }`}
         >
           Aa
@@ -191,8 +191,8 @@ export function FindReplaceBar({ editor, open, onClose, onNotify }: FindReplaceB
           onClick={() => setWholeWord((v) => !v)}
           className={`h-8 px-2 rounded-md text-[11.5px] font-medium border transition-colors ${
             wholeWord
-              ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa] border-[#bfdbfe] dark:border-[#3b82f6]/40'
-              : 'bg-white dark:bg-[#0e1117] text-[#5c6475] dark:text-[#94a3b8] border-[#e2e5eb] dark:border-[#262d3b] hover:text-[#141821] dark:hover:text-[#e8ecf4]'
+              ? 'bg-[#EAF3FC] dark:bg-[#1E2E45] text-[#1565C0] dark:text-[#60A5FA] border-[#1565C0]/40'
+              : 'bg-white dark:bg-[#14161A] text-[#666666] dark:text-[#9AA3B2] border-[#D9DDE3] dark:border-[#2A2F3A] hover:text-[#252525] dark:hover:text-[#ECEEF2]'
           }`}
         >
           Word
@@ -204,8 +204,8 @@ export function FindReplaceBar({ editor, open, onClose, onNotify }: FindReplaceB
           onClick={() => setUseRegex((v) => !v)}
           className={`h-8 px-2 rounded-md text-[11.5px] font-mono font-medium border transition-colors ${
             useRegex
-              ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa] border-[#bfdbfe] dark:border-[#3b82f6]/40'
-              : 'bg-white dark:bg-[#0e1117] text-[#5c6475] dark:text-[#94a3b8] border-[#e2e5eb] dark:border-[#262d3b] hover:text-[#141821] dark:hover:text-[#e8ecf4]'
+              ? 'bg-[#EAF3FC] dark:bg-[#1E2E45] text-[#1565C0] dark:text-[#60A5FA] border-[#1565C0]/40'
+              : 'bg-white dark:bg-[#14161A] text-[#666666] dark:text-[#9AA3B2] border-[#D9DDE3] dark:border-[#2A2F3A] hover:text-[#252525] dark:hover:text-[#ECEEF2]'
           }`}
         >
           .*
@@ -243,7 +243,7 @@ export function FindReplaceBar({ editor, open, onClose, onNotify }: FindReplaceB
           type="button"
           disabled={matches.length === 0}
           onClick={handleReplaceAll}
-          className="h-8 px-2.5 rounded-md bg-[#141821] dark:bg-[#1d4ed8] text-white text-[12px] font-medium hover:bg-[#2a3140] dark:hover:bg-[#1e40af] disabled:opacity-35 whitespace-nowrap"
+          className="h-8 px-2.5 rounded-md bg-[#8B0000] text-white text-[12px] font-medium hover:bg-[#A61919] disabled:opacity-35 whitespace-nowrap"
         >
           All
         </button>

@@ -48,7 +48,7 @@ export function HorizontalRuler({ pageSetup, zoom, onChangeMargins }: Horizontal
   return (
     <div
       aria-label="Horizontal page ruler"
-      className="no-print hidden md:flex justify-center bg-[#f4f5f7] dark:bg-[#0e1117] border-b border-[#e2e5eb] dark:border-[#262d3b] py-1.5 select-none shrink-0 overflow-hidden transition-colors"
+      className="no-print hidden md:flex justify-center bg-[#E8EAED] dark:bg-[#14161A] border-b border-[#D9DDE3] dark:border-[#2A2F3A] py-1.5 select-none shrink-0 overflow-hidden transition-colors"
     >
       <div
         style={{ width: `${totalPx * zoom}px` }}
@@ -60,16 +60,16 @@ export function HorizontalRuler({ pageSetup, zoom, onChangeMargins }: Horizontal
             transform: `scale(${zoom})`,
             transformOrigin: 'top left',
           }}
-          className="relative h-5 bg-white dark:bg-[#161b24] border border-[#d5dae3] dark:border-[#262d3b] rounded-[2px] overflow-visible"
+          className="relative h-5 bg-white dark:bg-[#1E222A] border border-[#D9DDE3] dark:border-[#2A2F3A] rounded-[2px] overflow-visible"
         >
           {/* Left & Right margin shading */}
           <div
             style={{ width: `${leftMarginPx}px` }}
-            className="absolute inset-y-0 left-0 bg-[#eef0f4] dark:bg-[#0e1117] border-r border-[#cbd2dc] dark:border-[#334155]"
+            className="absolute inset-y-0 left-0 bg-[#E8EAED]/80 dark:bg-[#14161A]/80 border-r border-[#8B0000]/50 dark:border-[#F87171]/40"
           />
           <div
             style={{ width: `${rightMarginPx}px` }}
-            className="absolute inset-y-0 right-0 bg-[#eef0f4] dark:bg-[#0e1117] border-l border-[#cbd2dc] dark:border-[#334155]"
+            className="absolute inset-y-0 right-0 bg-[#E8EAED]/80 dark:bg-[#14161A]/80 border-l border-[#8B0000]/50 dark:border-[#F87171]/40"
           />
 
           {/* Inch ticks & labels */}
@@ -109,7 +109,7 @@ export function HorizontalRuler({ pageSetup, zoom, onChangeMargins }: Horizontal
               style={{ left: `${leftMarginPx}px` }}
               className="absolute -bottom-0.5 -translate-x-1/2 w-3 h-3 cursor-ew-resize group z-10 flex items-center justify-center"
             >
-              <span className="block w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-b-[7px] border-b-[#1d4ed8] dark:border-b-[#60a5fa] group-hover:scale-110 transition-transform" />
+              <span className="block w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-b-[7px] border-b-[#8B0000] dark:border-b-[#F87171] group-hover:scale-110 transition-transform" />
             </button>
           )}
 
@@ -123,7 +123,7 @@ export function HorizontalRuler({ pageSetup, zoom, onChangeMargins }: Horizontal
               style={{ right: `${rightMarginPx}px` }}
               className="absolute -bottom-0.5 translate-x-1/2 w-3 h-3 cursor-ew-resize group z-10 flex items-center justify-center"
             >
-              <span className="block w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-b-[7px] border-b-[#1d4ed8] dark:border-b-[#60a5fa] group-hover:scale-110 transition-transform" />
+              <span className="block w-0 h-0 border-l-[5px] border-l-transparent border-r-[5px] border-r-transparent border-b-[7px] border-b-[#8B0000] dark:border-b-[#F87171] group-hover:scale-110 transition-transform" />
             </button>
           )}
         </div>

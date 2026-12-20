@@ -2,22 +2,43 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-canvas: #f4f5f7;
-  --color-surface: #ffffff;
-  --color-surface-subtle: #f8f9fb;
-  --color-border: #e2e5eb;
-  --color-border-strong: #cbd2dc;
-  --color-ink: #141821;
-  --color-muted: #5c6475;
-  --color-accent: #1d4ed8;
-  --color-accent-hover: #1e40af;
-  --color-accent-soft: #eff4ff;
-  --color-success: #15803d;
-  --color-danger: #dc2626;
-  --color-warning: #b45309;
+  /* 60% Primary — Dark Red */
+  --color-red-primary: #8B0000;
+  --color-red-secondary: #A61919;
+  --color-red-deep: #650000;
+  --color-red-light: #FBEAEA;
 
-  --font-ui: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-doc: "DM Sans", system-ui, -apple-system, sans-serif;
+  /* 30% Secondary — Blue */
+  --color-blue-primary: #1565C0;
+  --color-blue-secondary: #2878C7;
+  --color-blue-light: #EAF3FC;
+  --color-blue-deep: #0D3B66;
+
+  /* 10% Accent — Yellow */
+  --color-yellow-primary: #FFC107;
+  --color-yellow-secondary: #FFD54F;
+  --color-yellow-light: #FFF4CC;
+
+  /* Neutrals */
+  --color-canvas: #F3F4F6;
+  --color-workspace: #E8EAED;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F8F9FB;
+  --color-border: #D9DDE3;
+  --color-border-strong: #C2C8D1;
+  --color-ink: #252525;
+  --color-muted: #666666;
+
+  /* Semantic aliases */
+  --color-accent: #8B0000;
+  --color-accent-hover: #650000;
+  --color-accent-soft: #FBEAEA;
+  --color-success: #15803D;
+  --color-danger: #B91C1C;
+  --color-warning: #B45309;
+
+  --font-ui: "Inter", system-ui, -apple-system, sans-serif;
+  --font-doc: "Arial", "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -36,8 +57,8 @@
   html.dark,
   html.dark body,
   html.dark #root {
-    background-color: #0e1117;
-    color: #e8ecf4;
+    background-color: #14161A;
+    color: #ECEEF2;
   }
 
   button:not(:disabled),
@@ -46,8 +67,8 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: 2px solid #1565C0;
+    outline-offset: 1px;
   }
 }
 
@@ -66,12 +87,49 @@
   padding-top: env(safe-area-inset-top, 0px);
 }
 
+/* Optional document gridlines overlay */
+.show-gridlines .print-sheet {
+  background-image:
+    linear-gradient(to right, rgba(21, 101, 192, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 101, 192, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle Ribbon group divider & label */
+.ribbon-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2px 8px 1px;
+  border-right: 1px solid #D9DDE3;
+  flex-shrink: 0;
+  height: 100%;
+}
+.dark .ribbon-group {
+  border-right-color: #2A2F3A;
+}
+.ribbon-group:last-child {
+  border-right: none;
+}
+.ribbon-group-label {
+  font-size: 10px;
+  line-height: 1.1;
+  color: #666666;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  padding-top: 2px;
+}
+.dark .ribbon-group-label {
+  color: #9AA3B2;
+}
+
 /* Document editor prose typography */
 .folio-prose {
   font-family: var(--font-doc);
   font-size: 11pt;
-  line-height: 1.55;
-  color: #141821;
+  line-height: 1.5;
+  color: #252525;
   outline: none;
   min-height: 100%;
   word-wrap: break-word;
@@ -79,7 +137,7 @@
 }
 
 .folio-prose > * + * {
-  margin-top: 0.65em;
+  margin-top: 0.6em;
 }
 
 .folio-prose p {
@@ -88,28 +146,28 @@
 
 .folio-prose p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
-  color: #8b94a6;
+  color: #8B94A6;
   pointer-events: none;
   float: left;
   height: 0;
 }
 
 .folio-prose h1 {
-  font-size: 25pt;
+  font-size: 24pt;
   line-height: 1.18;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #0f141e;
+  color: #252525;
   margin-top: 0.35em;
   margin-bottom: 0.3em;
 }
 
 .folio-prose h2 {
-  font-size: 17pt;
-  line-height: 1.25;
-  font-weight: 600;
+  font-size: 16.5pt;
+  line-height: 1.28;
+  font-weight: 700;
   letter-spacing: -0.015em;
-  color: #141821;
+  color: #1565C0;
   margin-top: 0.85em;
   margin-bottom: 0.3em;
 }
@@ -133,7 +191,7 @@
 }
 
 .folio-prose a {
-  color: #1d4ed8;
+  color: #1565C0;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -187,7 +245,7 @@
 .folio-prose ul[data-type="taskList"] li > label input[type="checkbox"] {
   width: 15px;
   height: 15px;
-  accent-color: #1d4ed8;
+  accent-color: #8B0000;
   cursor: pointer;
 }
 
@@ -212,11 +270,12 @@
 }
 
 .folio-prose .folio-callout {
-  background-color: #eff4ff;
-  border: 1px solid #bfdbfe;
-  border-radius: 8px;
+  background-color: #EAF3FC;
+  border: 1px solid #B7D5F6;
+  border-left: 4px solid #1565C0;
+  border-radius: 6px;
   padding: 0.8em 1.05em;
-  color: #1e293b;
+  color: #0D3B66;
   margin: 0.9em 0;
 }
 
@@ -276,8 +335,36 @@
 }
 
 .folio-prose img.ProseMirror-selectednode {
-  outline: 2px solid #1d4ed8;
+  outline: 2px solid #1565C0;
   outline-offset: 2px;
+}
+
+/* Review Markup Modes */
+.markup-none ins[data-track-insertion],
+.markup-original ins[data-track-insertion] {
+  background: transparent !important;
+  text-decoration: none !important;
+  color: inherit !important;
+}
+.markup-none del[data-track-deletion] {
+  display: none !important;
+}
+.markup-original del[data-track-deletion] {
+  text-decoration: none !important;
+  background: transparent !important;
+  color: inherit !important;
+}
+.markup-original ins[data-track-insertion] {
+  display: none !important;
+}
+.markup-simple ins[data-track-insertion] {
+  background: transparent !important;
+  border-left: 2px solid #8B0000;
+  padding-left: 2px;
+  text-decoration: none !important;
+}
+.markup-simple del[data-track-deletion] {
+  display: none !important;
 }
 
 /* Tables */
@@ -297,8 +384,8 @@
 .folio-prose table td,
 .folio-prose table th {
   min-width: 60px;
-  border: 1px solid #cbd2dc;
-  padding: 8px 10px;
+  border: 1px solid #D9DDE3;
+  padding: 7px 10px;
   vertical-align: top;
   box-sizing: border-box;
   position: relative;
@@ -308,8 +395,12 @@
 .folio-prose table th {
   font-weight: 600;
   text-align: left;
-  background-color: #f4f5f7;
-  color: #141821;
+  background-color: #8B0000;
+  color: #FFFFFF;
+}
+
+.folio-prose table tbody tr:nth-child(even) td {
+  background-color: #F8F9FA;
 }
 
 .folio-prose table td > p,
@@ -325,7 +416,7 @@
   right: 0;
   top: 0;
   bottom: 0;
-  background: rgba(29, 78, 216, 0.11);
+  background: rgba(21, 101, 192, 0.12);
   pointer-events: none;
 }
 
@@ -335,15 +426,15 @@
   top: 0;
   bottom: -2px;
   width: 4px;
-  background-color: #1d4ed8;
+  background-color: #1565C0;
   pointer-events: none;
 }
 
 /* Manual page break */
 .folio-prose .folio-page-break {
   position: relative;
-  border-top: 1.5px dashed #cbd2dc;
-  margin: 1.8em -12px;
+  border-top: 1.5px dashed #B9BEC8;
+  margin: 2.2em -20px;
   text-align: center;
   user-select: none;
 }
@@ -351,16 +442,36 @@
 .folio-prose .folio-page-break-label {
   display: inline-block;
   position: relative;
-  top: -0.65em;
-  background: #ffffff;
-  color: #5c6475;
+  top: -0.72em;
+  background: #FBEAEA;
+  color: #8B0000;
+  border: 1px solid #E5B4B4;
+  border-radius: 3px;
   font-family: var(--font-ui);
-  font-size: 11px;
-  padding: 0 10px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 1px 10px;
 }
 
 .folio-prose .folio-page-break.ProseMirror-selectednode {
-  border-top-color: #1d4ed8;
+  border-top-color: #8B0000;
+}
+
+/* View mode helpers */
+.view-mode-draft .print-sheet {
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.view-mode-read .print-sheet {
+  box-shadow: 0 2px 18px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Multi-page side-to-side horizontal indicator */
+.side-by-side-canvas {
+  scroll-snap-type: x proximity;
 }
 
 /* Formatting marks toggle (¶) */
@@ -523,7 +634,7 @@
 }
 
 .folio-prose .folio-footnote-ref {
-  color: #1d4ed8;
+  color: #1565C0;
   font-size: 0.72em;
   font-weight: 600;
   cursor: pointer;
@@ -555,7 +666,7 @@
   display: inline-block;
   padding: 0 0.65rem;
   background: #ffffff;
-  color: #1d4ed8;
+  color: #1565C0;
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.04em;

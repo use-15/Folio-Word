@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File / Backstage Interface</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B0000',
+        'on-primary': '#FFFFFF',
+        'primary-secondary': '#A61919',
+        'on-primary-secondary': '#FFFFFF',
+        'primary-deep': '#650000',
+        'on-primary-deep': '#FFFFFF',
+        'primary-light': '#FBEAEA',
+        'on-primary-light': '#650000',
+        'secondary': '#1565C0',
+        'on-secondary': '#FFFFFF',
+        'secondary-hover': '#2878C7',
+        'on-secondary-hover': '#FFFFFF',
+        'secondary-light': '#EAF3FC',
+        'on-secondary-light': '#0D3B66',
+        'secondary-deep': '#0D3B66',
+        'on-secondary-deep': '#FFFFFF',
+        'accent': '#FFC107',
+        'on-accent': '#252525',
+        'accent-secondary': '#FFD54F',
+        'on-accent-secondary': '#252525',
+        'accent-light': '#FFF4CC',
+        'on-accent-light': '#3F2E00',
+        'background': '#F3F4F6',
+        'on-background': '#252525',
+        'workspace': '#E8EAED',
+        'on-workspace': '#252525',
+        'surface': '#FFFFFF',
+        'on-surface': '#252525',
+        'surface-muted': '#F8F9FA',
+        'on-surface-muted': '#666666',
+        'text-primary': '#252525',
+        'text-secondary': '#666666',
+        'border': '#D9DDE3',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'doc': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'doc-title': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'doc-h1': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'doc-h2': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'doc-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-xs': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- DARK RED BACKSTAGE NAVIGATION RAIL -->
+    <aside aria-label="File Backstage Navigation" class="w-56 bg-primary text-on-primary flex flex-col justify-between shrink-0 border-r border-primary-deep">
+      <div class="flex flex-col">
+        <div class="p-gutter-md flex items-center gap-gutter-sm border-b border-on-primary/15">
+          <button type="button" aria-label="Back to Document Editor" class="w-8 h-8 rounded-full border border-on-primary/40 inline-flex items-center justify-center hover:bg-primary-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          </button>
+          <span class="font-headline text-title-sm text-on-primary">Back to Editor</span>
+        </div>
+
+        <nav class="py-gutter-sm flex flex-col gap-0.5">
+          <button type="button" aria-current="page" class="px-gutter-lg py-2.5 text-left font-label text-label-lg bg-primary-deep border-l-4 border-accent text-on-primary flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+            New &amp; Templates
+          </button>
+          <button type="button" class="px-gutter-lg py-2.5 text-left font-label text-label-lg text-on-primary/90 hover:bg-primary-secondary flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            Open
+          </button>
+          <button type="button" class="px-gutter-lg py-2.5 text-left font-label text-label-lg text-on-primary/90 hover:bg-primary-secondary flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
+            Info
+          </button>
+          <button type="button" class="px-gutter-lg py-2.5 text-left font-label text-label-lg text-on-primary/90 hover:bg-primary-secondary flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+            Save
+          </button>
+          <button type="button" class="px-gutter-lg py-2.5 text-left font-label text-label-lg text-on-primary/90 hover:bg-primary-secondary flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save_as</span>
+            Save As
+          </button>
+          <button type="button" class="px-gutter-lg py-2.5 text-left font-label text-label-lg text-on-primary/90 hover:bg-primary-secondary flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
+            Print
+          </button>
+          <button type="button" class="px-gutter-lg py-2.5 text-left font-label text-label-lg text-on-primary/90 hover:bg-primary-secondary flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+            Share
+          </button>
+          <button type="button" class="px-gutter-lg py-2.5 text-left font-label text-label-lg text-on-primary/90 hover:bg-primary-secondary flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ios_share</span>
+            Export
+          </button>
+        </nav>
+      </div>
+
+      <div class="border-t border-on-primary/15 py-gutter-sm flex flex-col gap-0.5">
+        <button type="button" class="px-gutter-lg py-2 text-left font-label text-label-md text-on-primary/90 hover:bg-primary-secondary flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_circle</span>
+          Account
+        </button>
+        <button type="button" class="px-gutter-lg py-2 text-left font-label text-label-md text-on-primary/90 hover:bg-primary-secondary flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          Options &amp; Settings
+        </button>
+      </div>
+    </aside>
+
+    <!-- BACKSTAGE CONTENT AREA -->
+    <main class="flex-1 bg-background p-gutter-xl overflow-y-auto flex flex-col gap-gutter-xl">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-border pb-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-text-primary">Good morning, Dr. Elena Rostova</h1>
+          <p class="font-body text-body-md text-text-secondary">Create a new document, open recent files, or manage export and permissions.</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" class="px-gutter-md py-gutter-sm bg-secondary text-on-secondary hover:bg-secondary-hover rounded-sm font-label text-label-md inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">picture_as_pdf</span>
+            Download PDF
+          </button>
+          <button type="button" class="px-gutter-md py-gutter-sm bg-primary text-on-primary hover:bg-primary-secondary rounded-sm font-label text-label-md inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span>
+            Download DOCX
+          </button>
+        </div>
+      </header>
+
+      <!-- NEW FROM TEMPLATE -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-text-primary">New Document</h2>
+          <a href="#" class="font-label text-label-md text-secondary hover:underline">More templates</a>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+          <button type="button" class="group bg-surface border-2 border-primary rounded-sm p-gutter-md flex flex-col items-center gap-gutter-sm hover:bg-primary-light/30 transition-colors duration-state-change">
+            <div class="w-full h-24 bg-surface-muted border border-border rounded-sm flex items-center justify-center">
+              <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">add</span>
+            </div>
+            <span class="font-label text-label-md text-text-primary">Blank Document</span>
+          </button>
+          <button type="button" class="bg-surface border border-border rounded-sm p-gutter-md flex flex-col items-center gap-gutter-sm hover:border-secondary transition-colors duration-state-change">
+            <div class="w-full h-24 bg-secondary-light/50 border border-border rounded-sm p-2 flex flex-col gap-1">
+              <div class="w-2/3 h-2 bg-secondary rounded-sm"></div>
+              <div class="w-full h-1.5 bg-border rounded-sm"></div>
+              <div class="w-5/6 h-1.5 bg-border rounded-sm"></div>
+            </div>
+            <span class="font-label text-label-md text-text-primary">Research Paper</span>
+          </button>
+          <button type="button" class="bg-surface border border-border rounded-sm p-gutter-md flex flex-col items-center gap-gutter-sm hover:border-secondary transition-colors duration-state-change">
+            <div class="w-full h-24 bg-primary-light/40 border border-border rounded-sm p-2 flex flex-col gap-1">
+              <div class="w-1/2 h-2 bg-primary rounded-sm"></div>
+              <div class="w-full h-1.5 bg-border rounded-sm"></div>
+              <div class="w-3/4 h-1.5 bg-border rounded-sm"></div>
+            </div>
+            <span class="font-label text-label-md text-text-primary">Executive Report</span>
+          </button>
+          <button type="button" class="bg-surface border border-border rounded-sm p-gutter-md flex flex-col items-center gap-gutter-sm hover:border-secondary transition-colors duration-state-change">
+            <div class="w-full h-24 bg-surface-muted border border-border rounded-sm p-2 flex flex-col gap-1">
+              <div class="w-3/4 h-2 bg-text-primary rounded-sm"></div>
+              <div class="w-full h-1.5 bg-border rounded-sm"></div>
+              <div class="w-2/3 h-1.5 bg-border rounded-sm"></div>
+            </div>
+            <span class="font-label text-label-md text-text-primary">Resume</span>
+          </button>
+          <button type="button" class="bg-surface border border-border rounded-sm p-gutter-md flex flex-col items-center gap-gutter-sm hover:border-secondary transition-colors duration-state-change">
+            <div class="w-full h-24 bg-accent-light/50 border border-border rounded-sm p-2 flex flex-col gap-1">
+              <div class="w-2/3 h-2 bg-text-primary rounded-sm"></div>
+              <div class="w-full h-1.5 bg-border rounded-sm"></div>
+            </div>
+            <span class="font-label text-label-md text-text-primary">Academic Assignment</span>
+          </button>
+          <button type="button" class="bg-surface border border-border rounded-sm p-gutter-md flex flex-col items-center gap-gutter-sm hover:border-secondary transition-colors duration-state-change">
+            <div class="w-full h-24 bg-surface-muted border border-border rounded-sm p-2 flex flex-col gap-1">
+              <div class="w-1/2 h-2 bg-secondary rounded-sm"></div>
+              <div class="w-full h-1.5 bg-border rounded-sm"></div>
+            </div>
+            <span class="font-label text-label-md text-text-primary">Business Letter</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- OPEN RECENT & DOCUMENT INFO GRID -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl">
+        <section class="lg:col-span-2 bg-surface border border-border rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-border pb-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <button type="button" class="font-label text-label-lg text-primary border-b-2 border-primary pb-1">Recent</button>
+              <button type="button" class="font-label text-label-lg text-text-secondary hover:text-text-primary pb-1">Shared with Me</button>
+              <button type="button" class="font-label text-label-lg text-text-secondary hover:text-text-primary pb-1">Cloud Drive</button>
+            </div>
+            <button type="button" class="font-label text-label-sm text-secondary hover:underline">Browse Files...</button>
+          </div>
+          <div class="divide-y divide-border">
+            <div class="py-2.5 flex items-center justify-between hover:bg-surface-muted px-2 rounded-sm">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">description</span>
+                <div>
+                  <div class="font-label text-label-lg text-text-primary">Neural_Governance_2026.docx</div>
+                  <div class="font-body text-body-sm text-text-secondary">OneDrive · Research Manuscripts</div>
+                </div>
+              </div>
+              <span class="font-mono text-mono-xs text-text-secondary">Just now</span>
+            </div>
+            <div class="py-2.5 flex items-center justify-between hover:bg-surface-muted px-2 rounded-sm">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">description</span>
+                <div>
+                  <div class="font-label text-label-lg text-text-primary">ISO_42001_Compliance_Matrix.docx</div>
+                  <div class="font-body text-body-sm text-text-secondary">Shared by Dr. Marcus Chen</div>
+                </div>
+              </div>
+              <span class="font-mono text-mono-xs text-text-secondary">Yesterday</span>
+            </div>
+            <div class="py-2.5 flex items-center justify-between hover:bg-surface-muted px-2 rounded-sm">
+              <div class="flex items-center gap-gutter-md">
+                <span class="material-symbols-outlined text-[20px] text-text-secondary" aria-hidden="true">description</span>
+                <div>
+                  <div class="font-label text-label-lg text-text-primary">Q4_Cluster_Latency_Appendix.docx</div>
+                  <div class="font-body text-body-sm text-text-secondary">Local Device · Documents</div>
+                </div>
+              </div>
+              <span class="font-mono text-mono-xs text-text-secondary">Dec 16, 2026</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- DOCUMENT INFO & PROTECT -->
+        <section class="bg-surface border border-border rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-text-primary border-b border-border pb-gutter-sm">Document Info</h2>
+          <div class="flex flex-col gap-2 font-body text-body-sm">
+            <div class="flex justify-between"><span class="text-text-secondary">Size</span><span class="font-mono tabular-nums text-text-primary">412 KB</span></div>
+            <div class="flex justify-between"><span class="text-text-secondary">Pages</span><span class="font-mono tabular-nums text-text-primary">4</span></div>
+            <div class="flex justify-between"><span class="text-text-secondary">Words</span><span class="font-mono tabular-nums text-text-primary">1,482</span></div>
+            <div class="flex justify-between"><span class="text-text-secondary">Author</span><span class="text-secondary font-medium">Dr. Elena Rostova</span></div>
+          </div>
+          <div class="flex flex-col gap-gutter-sm pt-2 border-t border-border">
+            <button type="button" class="w-full px-3 py-2 border border-border rounded-sm hover:bg-surface-muted text-left flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">lock</span>
+              <div>
+                <div class="font-label text-label-md text-text-primary">Protect Document</div>
+                <div class="font-body text-body-sm text-text-secondary">Encrypt or restrict editing</div>
+              </div>
+            </button>
+            <button type="button" class="w-full px-3 py-2 border border-border rounded-sm hover:bg-surface-muted text-left flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">history</span>
+              <div>
+                <div class="font-label text-label-md text-text-primary">Manage Versions</div>
+                <div class="font-body text-body-sm text-text-secondary">4 auto-saved checkpoints</div>
+              </div>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

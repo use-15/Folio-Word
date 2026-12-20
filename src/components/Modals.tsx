@@ -45,15 +45,15 @@ function ModalFrame({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={`relative w-full ${maxWidth} max-h-[88vh] flex flex-col rounded-xl bg-white border border-[#e2e5eb] shadow-2xl animate-pop-in`}
+        className={`relative w-full ${maxWidth} max-h-[88vh] flex flex-col rounded-xl bg-white dark:bg-[#1A1D24] text-[#252525] dark:text-[#ECEEF2] border border-[#D9DDE3] dark:border-[#2A2F3A] shadow-2xl animate-pop-in`}
       >
-        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#e2e5eb] shrink-0">
-          <h2 className="text-[15px] font-semibold text-[#141821]">{title}</h2>
+        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#D9DDE3] dark:border-[#2A2F3A] shrink-0">
+          <h2 className="text-[15px] font-semibold text-[#8B0000] dark:text-[#FCA5A5]">{title}</h2>
           <button
             type="button"
             aria-label="Close dialog"
             onClick={onClose}
-            className="w-8 h-8 -mr-1.5 rounded-md inline-flex items-center justify-center text-[#5c6475] hover:bg-[#f0f2f5]"
+            className="w-8 h-8 -mr-1.5 rounded-md inline-flex items-center justify-center text-[#666666] dark:text-[#9AA3B2] hover:bg-[#F3F4F6] dark:hover:bg-[#262B36]"
           >
             <X className="w-4 h-4" />
           </button>
@@ -102,7 +102,7 @@ export function LinkModal({
               }
             }}
             placeholder="https://example.com"
-            className="w-full h-9 px-3 text-[13.5px] border border-[#e2e5eb] rounded-lg focus:outline-none focus:border-[#1d4ed8]"
+            className="w-full h-9 px-3 text-[13.5px] bg-white dark:bg-[#14161A] border border-[#D9DDE3] dark:border-[#2A2F3A] rounded-lg focus:outline-none focus:border-[#8B0000]"
           />
         </div>
         <div className="flex items-center justify-between gap-2">
@@ -124,7 +124,7 @@ export function LinkModal({
             <button
               type="button"
               onClick={onClose}
-              className="h-9 px-3.5 rounded-lg text-[13px] font-medium text-[#374151] hover:bg-[#f4f5f7]"
+              className="h-9 px-3.5 rounded-lg text-[13px] font-medium text-[#374151] dark:text-[#CBD5E1] hover:bg-[#F3F4F6] dark:hover:bg-[#262B36]"
             >
               Cancel
             </button>
@@ -135,7 +135,7 @@ export function LinkModal({
                 onApply(url.trim());
                 onClose();
               }}
-              className="h-9 px-4 rounded-lg text-[13px] font-medium bg-[#1d4ed8] text-white hover:bg-[#1e40af] disabled:opacity-40"
+              className="h-9 px-4 rounded-lg text-[13px] font-medium bg-[#8B0000] text-white hover:bg-[#A61919] disabled:opacity-40"
             >
               Apply
             </button>
@@ -188,11 +188,11 @@ export function ImageModal({
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          className="w-full h-24 rounded-lg border border-dashed border-[#cbd2dc] bg-[#f8f9fb] hover:border-[#1d4ed8] flex flex-col items-center justify-center gap-1.5 text-[13px] text-[#374151] transition-colors"
+          className="w-full h-24 rounded-lg border border-dashed border-[#C2C8D1] dark:border-[#3A4150] bg-[#F8F9FB] dark:bg-[#14161A] hover:border-[#8B0000] flex flex-col items-center justify-center gap-1.5 text-[13px] text-[#374151] dark:text-[#CBD5E1] transition-colors"
         >
-          <Upload className="w-5 h-5 text-[#5c6475]" />
+          <Upload className="w-5 h-5 text-[#666666] dark:text-[#9AA3B2]" />
           <span>Choose image file from device</span>
-          <span className="text-[11px] text-[#5c6475]">PNG, JPG, WebP, GIF</span>
+          <span className="text-[11px] text-[#666666] dark:text-[#9AA3B2]">PNG, JPG, WebP, GIF</span>
         </button>
         <input
           ref={fileRef}
@@ -206,8 +206,18 @@ export function ImageModal({
           }}
         />
 
+        {src.trim() && (
+          <div className="rounded-lg border border-[#D9DDE3] dark:border-[#2A2F3A] bg-[#F8F9FB] dark:bg-[#14161A] p-2 flex justify-center">
+            <img
+              src={src.trim()}
+              alt={alt || 'Preview'}
+              className="max-h-32 max-w-full object-contain rounded"
+            />
+          </div>
+        )}
+
         <div>
-          <label className="block text-[12px] font-medium text-[#5c6475] mb-1">
+          <label className="block text-[12px] font-medium text-[#666666] dark:text-[#9AA3B2] mb-1">
             Or paste image URL
           </label>
           <input
@@ -215,7 +225,7 @@ export function ImageModal({
             value={src.startsWith('data:') ? '' : src}
             onChange={(e) => setSrc(e.target.value)}
             placeholder="https://example.com/photo.jpg"
-            className="w-full h-9 px-3 text-[13px] border border-[#e2e5eb] rounded-lg"
+            className="w-full h-9 px-3 text-[13px] bg-white dark:bg-[#14161A] border border-[#D9DDE3] dark:border-[#2A2F3A] rounded-lg"
           />
           {src.startsWith('data:') && (
             <p className="text-[11.5px] text-[#15803d] mt-1">Local image ready to insert.</p>
@@ -224,21 +234,21 @@ export function ImageModal({
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-[12px] font-medium text-[#5c6475] mb-1">Alt text</label>
+            <label className="block text-[12px] font-medium text-[#666666] dark:text-[#9AA3B2] mb-1">Alt text</label>
             <input
               type="text"
               value={alt}
               onChange={(e) => setAlt(e.target.value)}
               placeholder="Describe image"
-              className="w-full h-9 px-3 text-[13px] border border-[#e2e5eb] rounded-lg"
+              className="w-full h-9 px-3 text-[13px] bg-white dark:bg-[#14161A] border border-[#D9DDE3] dark:border-[#2A2F3A] rounded-lg"
             />
           </div>
           <div>
-            <label className="block text-[12px] font-medium text-[#5c6475] mb-1">Width</label>
+            <label className="block text-[12px] font-medium text-[#666666] dark:text-[#9AA3B2] mb-1">Width</label>
             <select
               value={width}
               onChange={(e) => setWidth(e.target.value)}
-              className="w-full h-9 px-2.5 text-[13px] border border-[#e2e5eb] rounded-lg bg-white"
+              className="w-full h-9 px-2.5 text-[13px] border border-[#D9DDE3] dark:border-[#2A2F3A] rounded-lg bg-white dark:bg-[#14161A]"
             >
               <option value="25%">25% (Small)</option>
               <option value="50%">50% (Medium)</option>
@@ -249,7 +259,7 @@ export function ImageModal({
         </div>
 
         <div>
-          <label className="block text-[12px] font-medium text-[#5c6475] mb-1.5">Alignment</label>
+          <label className="block text-[12px] font-medium text-[#666666] dark:text-[#9AA3B2] mb-1.5">Alignment</label>
           <div className="grid grid-cols-3 gap-1.5">
             {(['left', 'center', 'right'] as const).map((a) => (
               <button
@@ -258,8 +268,8 @@ export function ImageModal({
                 onClick={() => setAlign(a)}
                 className={`h-8 rounded-md text-[12.5px] font-medium capitalize border ${
                   align === a
-                    ? 'bg-[#eff4ff] text-[#1d4ed8] border-[#bfdbfe]'
-                    : 'bg-white text-[#374151] border-[#e2e5eb]'
+                    ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5] border-[#8B0000]/40'
+                    : 'bg-white dark:bg-[#14161A] text-[#374151] dark:text-[#CBD5E1] border-[#D9DDE3] dark:border-[#2A2F3A]'
                 }`}
               >
                 {a}
@@ -272,7 +282,7 @@ export function ImageModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-9 px-3.5 rounded-lg text-[13px] font-medium text-[#374151] hover:bg-[#f4f5f7]"
+            className="h-9 px-3.5 rounded-lg text-[13px] font-medium text-[#374151] dark:text-[#CBD5E1] hover:bg-[#F3F4F6] dark:hover:bg-[#262B36]"
           >
             Cancel
           </button>
@@ -283,7 +293,7 @@ export function ImageModal({
               onInsert({ src: src.trim(), alt: alt.trim() || 'Image', width, align });
               onClose();
             }}
-            className="h-9 px-4 rounded-lg text-[13px] font-medium bg-[#1d4ed8] text-white hover:bg-[#1e40af] disabled:opacity-40"
+            className="h-9 px-4 rounded-lg text-[13px] font-medium bg-[#8B0000] text-white hover:bg-[#A61919] disabled:opacity-40"
           >
             Insert image
           </button>
@@ -317,8 +327,8 @@ export function SymbolsModal({
               onClick={() => setFilter(c.name)}
               className={`h-8 px-2.5 rounded-md text-[12px] font-medium transition-colors ${
                 filter === c.name
-                  ? 'bg-[#eff4ff] text-[#1d4ed8]'
-                  : 'bg-[#f4f5f7] text-[#374151] hover:text-[#141821]'
+                  ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5]'
+                  : 'bg-[#F3F4F6] dark:bg-[#14161A] text-[#374151] dark:text-[#CBD5E1] hover:text-[#252525]'
               }`}
             >
               {c.name}
@@ -335,7 +345,7 @@ export function SymbolsModal({
                 onInsert(sym);
                 onClose();
               }}
-              className="h-11 rounded-lg border border-[#e2e5eb] bg-white hover:bg-[#eff4ff] hover:border-[#1d4ed8] text-[16px] text-[#141821] transition-colors"
+              className="h-11 rounded-lg border border-[#D9DDE3] dark:border-[#2A2F3A] bg-white dark:bg-[#14161A] hover:bg-[#FBEAEA] hover:border-[#8B0000] text-[16px] text-[#252525] dark:text-[#ECEEF2] transition-colors"
             >
               {sym}
             </button>
@@ -373,10 +383,16 @@ export function PageSetupModal({
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-[12px] font-medium text-[#5c6475] mb-1">Paper size</label>
+            <label className="block text-[12px] font-medium text-[#666666] dark:text-[#9AA3B2] mb-1">
+              Paper size ({PAPER_SIZES.length} presets + Custom)
+            </label>
             <select
               value={draft.size}
               onChange={(e) => {
+                if (e.target.value === 'custom') {
+                  setDraft((prev) => ({ ...prev, size: 'custom' }));
+                  return;
+                }
                 const spec = PAPER_SIZES.find((p) => p.id === e.target.value);
                 if (spec) {
                   setDraft((prev) => ({
@@ -387,17 +403,18 @@ export function PageSetupModal({
                   }));
                 }
               }}
-              className="w-full h-9 px-2.5 text-[13px] border border-[#e2e5eb] rounded-lg bg-white"
+              className="w-full h-9 px-2.5 text-[13px] border border-[#D9DDE3] dark:border-[#2A2F3A] rounded-lg bg-white dark:bg-[#14161A]"
             >
               {PAPER_SIZES.map((p) => (
                 <option key={p.id} value={p.id}>
-                  {p.label} ({p.dims})
+                  {p.label} — {p.dims}
                 </option>
               ))}
+              <option value="custom">Custom Dimensions…</option>
             </select>
           </div>
           <div>
-            <label className="block text-[12px] font-medium text-[#5c6475] mb-1">Orientation</label>
+            <label className="block text-[12px] font-medium text-[#666666] dark:text-[#9AA3B2] mb-1">Orientation</label>
             <div className="grid grid-cols-2 gap-1.5">
               {(['portrait', 'landscape'] as const).map((o) => (
                 <button
@@ -406,14 +423,51 @@ export function PageSetupModal({
                   onClick={() => setDraft((prev) => ({ ...prev, orientation: o }))}
                   className={`h-9 rounded-lg text-[12.5px] font-medium capitalize border ${
                     draft.orientation === o
-                      ? 'bg-[#eff4ff] text-[#1d4ed8] border-[#bfdbfe]'
-                      : 'bg-white text-[#374151] border-[#e2e5eb]'
+                      ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5] border-[#8B0000]/40'
+                      : 'bg-white dark:bg-[#14161A] text-[#374151] dark:text-[#CBD5E1] border-[#D9DDE3] dark:border-[#2A2F3A]'
                   }`}
                 >
                   {o}
                 </button>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* Custom Width × Height dimensions */}
+        <div className="p-3 rounded-lg bg-[#EAF3FC]/60 dark:bg-[#162235] border border-[#B7D5F6] dark:border-[#284266] flex flex-wrap items-end gap-3">
+          <div className="flex-1 min-w-[100px]">
+            <label className="block text-[11px] font-medium text-[#0D3B66] dark:text-[#93C5FD] mb-1">Width (in)</label>
+            <input
+              type="number"
+              step="0.01"
+              min="3"
+              max="24"
+              value={draft.widthIn}
+              onChange={(e) => {
+                const v = Math.max(3, Math.min(24, parseFloat(e.target.value) || 8.27));
+                setDraft((prev) => ({ ...prev, size: 'custom', widthIn: v }));
+              }}
+              className="w-full h-8 px-2 text-[12.5px] font-mono tabular-nums bg-white dark:bg-[#14161A] border border-[#D9DDE3] dark:border-[#2A2F3A] rounded-md"
+            />
+          </div>
+          <div className="flex-1 min-w-[100px]">
+            <label className="block text-[11px] font-medium text-[#0D3B66] dark:text-[#93C5FD] mb-1">Height (in)</label>
+            <input
+              type="number"
+              step="0.01"
+              min="3"
+              max="30"
+              value={draft.heightIn}
+              onChange={(e) => {
+                const v = Math.max(3, Math.min(30, parseFloat(e.target.value) || 11.69));
+                setDraft((prev) => ({ ...prev, size: 'custom', heightIn: v }));
+              }}
+              className="w-full h-8 px-2 text-[12.5px] font-mono tabular-nums bg-white dark:bg-[#14161A] border border-[#D9DDE3] dark:border-[#2A2F3A] rounded-md"
+            />
+          </div>
+          <div className="text-[11px] font-mono text-[#0D3B66] dark:text-[#93C5FD] pb-1.5">
+            ≈ {Math.round(draft.widthIn * 25.4)} × {Math.round(draft.heightIn * 25.4)} mm
           </div>
         </div>
 
@@ -463,7 +517,7 @@ export function PageSetupModal({
                   onClick={() => setDraft((prev) => ({ ...prev, backgroundColor: sw.hex }))}
                   style={{ backgroundColor: sw.hex }}
                   className={`w-8 h-8 rounded-md border ${
-                    draft.backgroundColor === sw.hex ? 'border-[#1d4ed8] ring-2 ring-[#bfdbfe]' : 'border-[#cbd2dc]'
+                    draft.backgroundColor === sw.hex ? 'border-[#8B0000] ring-2 ring-[#FBEAEA]' : 'border-[#cbd2dc]'
                   }`}
                 />
               ))}
@@ -475,7 +529,7 @@ export function PageSetupModal({
                 type="checkbox"
                 checked={draft.pageBorder}
                 onChange={(e) => setDraft((prev) => ({ ...prev, pageBorder: e.target.checked }))}
-                className="accent-[#1d4ed8] w-4 h-4"
+                className="accent-[#8B0000] w-4 h-4"
               />
               Formal page border
             </label>
@@ -495,7 +549,7 @@ export function PageSetupModal({
                   watermark: { ...prev.watermark, enabled: e.target.checked },
                 }))
               }
-              className="accent-[#1d4ed8] w-4 h-4"
+              className="accent-[#8B0000] w-4 h-4"
             />
           </label>
           {draft.watermark.enabled && (
@@ -534,7 +588,7 @@ export function PageSetupModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-9 px-3.5 rounded-lg text-[13px] font-medium text-[#374151] hover:bg-[#f4f5f7]"
+            className="h-9 px-3.5 rounded-lg text-[13px] font-medium text-[#374151] dark:text-[#CBD5E1] hover:bg-[#F3F4F6] dark:hover:bg-[#262B36]"
           >
             Cancel
           </button>
@@ -544,7 +598,7 @@ export function PageSetupModal({
               onChange(draft);
               onClose();
             }}
-            className="h-9 px-4 rounded-lg text-[13px] font-medium bg-[#1d4ed8] text-white hover:bg-[#1e40af]"
+            className="h-9 px-4 rounded-lg text-[13px] font-medium bg-[#8B0000] text-white hover:bg-[#A61919]"
           >
             Apply layout
           </button>
@@ -582,7 +636,7 @@ export function HeaderFooterModal({
             type="checkbox"
             checked={draft.enabled}
             onChange={(e) => setDraft((prev) => ({ ...prev, enabled: e.target.checked }))}
-            className="accent-[#1d4ed8] w-4 h-4"
+            className="accent-[#8B0000] w-4 h-4"
           />
         </label>
 
@@ -593,7 +647,7 @@ export function HeaderFooterModal({
               <button
                 type="button"
                 onClick={() => setDraft((prev) => ({ ...prev, enabled: true, headerText: docTitle }))}
-                className="text-[#1d4ed8] hover:underline"
+                className="text-[#1565C0] hover:underline"
               >
                 + Title
               </button>
@@ -608,7 +662,7 @@ export function HeaderFooterModal({
                       : new Date().toLocaleDateString(),
                   }))
                 }
-                className="text-[#1d4ed8] hover:underline"
+                className="text-[#1565C0] hover:underline"
               >
                 + Date
               </button>
@@ -641,7 +695,7 @@ export function HeaderFooterModal({
               type="checkbox"
               checked={draft.showPageNumbers}
               onChange={(e) => setDraft((prev) => ({ ...prev, showPageNumbers: e.target.checked }))}
-              className="accent-[#1d4ed8] w-4 h-4"
+              className="accent-[#8B0000] w-4 h-4"
             />
           </label>
           <label className="flex items-center justify-between text-[12.5px] text-[#141821] cursor-pointer">
@@ -650,7 +704,7 @@ export function HeaderFooterModal({
               type="checkbox"
               checked={draft.differentFirstPage}
               onChange={(e) => setDraft((prev) => ({ ...prev, differentFirstPage: e.target.checked }))}
-              className="accent-[#1d4ed8] w-4 h-4"
+              className="accent-[#8B0000] w-4 h-4"
             />
           </label>
           {draft.showPageNumbers && (
@@ -690,7 +744,7 @@ export function HeaderFooterModal({
           <button
             type="button"
             onClick={onClose}
-            className="h-9 px-3.5 rounded-lg text-[13px] font-medium text-[#374151] hover:bg-[#f4f5f7]"
+            className="h-9 px-3.5 rounded-lg text-[13px] font-medium text-[#374151] dark:text-[#CBD5E1] hover:bg-[#F3F4F6] dark:hover:bg-[#262B36]"
           >
             Cancel
           </button>
@@ -700,7 +754,7 @@ export function HeaderFooterModal({
               onChange(draft);
               onClose();
             }}
-            className="h-9 px-4 rounded-lg text-[13px] font-medium bg-[#1d4ed8] text-white hover:bg-[#1e40af]"
+            className="h-9 px-4 rounded-lg text-[13px] font-medium bg-[#8B0000] text-white hover:bg-[#A61919]"
           >
             Save
           </button>
@@ -822,40 +876,55 @@ export function PrintPreviewModal({
   onExportMarkdown: () => void;
   onExportText: () => void;
 }) {
+  const isLandscape = pageSetup.orientation === 'landscape';
+  const pw = isLandscape ? pageSetup.heightIn : pageSetup.widthIn;
+  const ph = isLandscape ? pageSetup.widthIn : pageSetup.heightIn;
+  const pageCount = Math.max(1, estimatedPages);
+  const paperName = PAPER_SIZES.find((p) => p.id === pageSetup.size)?.label || 'Custom';
+  const numPos = headerFooter.pageNumberPosition || 'right';
+
+  // Split HTML cleanly by explicit page breaks when present for realistic multi-page preview
+  const sanitizedFull = DOMPurify.sanitize(bodyHtml);
+  const rawChunks = sanitizedFull.split(/<div[^>]*data-type=["']page-break["'][^>]*>[\s\S]*?<\/div>/i);
+  const previewPages =
+    rawChunks.length > 1
+      ? rawChunks
+      : Array.from({ length: pageCount }).map((_, idx) => (idx === 0 ? sanitizedFull : ''));
+
   return (
-    <ModalFrame open={open} title={`Print preview — ${title}`} maxWidth="max-w-3xl" onClose={onClose}>
+    <ModalFrame open={open} title={`Print preview — ${title}`} maxWidth="max-w-4xl" onClose={onClose}>
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#e2e5eb]">
-          <div className="text-[12px] text-[#5c6475] font-mono tabular-nums">
-            {PAPER_SIZES.find((p) => p.id === pageSetup.size)?.label} · {pageSetup.orientation} · Est. {estimatedPages} {estimatedPages === 1 ? 'page' : 'pages'}
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#D9DDE3] dark:border-[#2A2F3A]">
+          <div className="text-[12px] text-[#666666] dark:text-[#9AA3B2] font-mono tabular-nums">
+            {paperName} ({pw.toFixed(2)}&quot; × {ph.toFixed(2)}&quot;) · {pageSetup.orientation} · {previewPages.length} {previewPages.length === 1 ? 'page' : 'pages'}
           </div>
           <div className="flex flex-wrap items-center gap-1.5">
             <button
               type="button"
               onClick={onExportDocx}
-              className="h-8 px-3 rounded-md border border-[#e2e5eb] text-[12px] font-medium text-[#141821] hover:bg-[#f4f5f7] inline-flex items-center gap-1.5"
+              className="h-8 px-3 rounded-md border border-[#D9DDE3] dark:border-[#2A2F3A] text-[12px] font-medium text-[#252525] dark:text-[#ECEEF2] hover:bg-[#F3F4F6] dark:hover:bg-[#262B36] inline-flex items-center gap-1.5"
             >
-              <Download className="w-3.5 h-3.5 text-[#1d4ed8]" />
+              <Download className="w-3.5 h-3.5 text-[#1565C0]" />
               .docx
             </button>
             <button
               type="button"
               onClick={onExportHtml}
-              className="h-8 px-2.5 rounded-md border border-[#e2e5eb] text-[12px] font-medium text-[#374151] hover:bg-[#f4f5f7]"
+              className="h-8 px-2.5 rounded-md border border-[#D9DDE3] dark:border-[#2A2F3A] text-[12px] font-medium text-[#374151] dark:text-[#CBD5E1] hover:bg-[#F3F4F6] dark:hover:bg-[#262B36]"
             >
               .html
             </button>
             <button
               type="button"
               onClick={onExportMarkdown}
-              className="h-8 px-2.5 rounded-md border border-[#e2e5eb] text-[12px] font-medium text-[#374151] hover:bg-[#f4f5f7]"
+              className="h-8 px-2.5 rounded-md border border-[#D9DDE3] dark:border-[#2A2F3A] text-[12px] font-medium text-[#374151] dark:text-[#CBD5E1] hover:bg-[#F3F4F6] dark:hover:bg-[#262B36]"
             >
               .md
             </button>
             <button
               type="button"
               onClick={onExportText}
-              className="h-8 px-2.5 rounded-md border border-[#e2e5eb] text-[12px] font-medium text-[#374151] hover:bg-[#f4f5f7]"
+              className="h-8 px-2.5 rounded-md border border-[#D9DDE3] dark:border-[#2A2F3A] text-[12px] font-medium text-[#374151] dark:text-[#CBD5E1] hover:bg-[#F3F4F6] dark:hover:bg-[#262B36]"
             >
               .txt
             </button>
@@ -865,7 +934,7 @@ export function PrintPreviewModal({
                 onClose();
                 window.setTimeout(onPrint, 120);
               }}
-              className="h-8 px-3.5 rounded-md bg-[#1d4ed8] text-white text-[12px] font-medium hover:bg-[#1e40af] inline-flex items-center gap-1.5"
+              className="h-8 px-3.5 rounded-md bg-[#8B0000] text-white text-[12px] font-medium hover:bg-[#A61919] inline-flex items-center gap-1.5"
             >
               <Printer className="w-3.5 h-3.5" />
               Print / PDF
@@ -873,48 +942,81 @@ export function PrintPreviewModal({
           </div>
         </div>
 
-        <div className="bg-[#f4f5f7] p-4 sm:p-6 rounded-lg overflow-auto max-h-[58vh]">
-          <div
-            style={{
-              backgroundColor: pageSetup.backgroundColor,
-              border: pageSetup.pageBorder ? '1.5px solid #94a3b8' : '1px solid #e2e5eb',
-            }}
-            className="mx-auto max-w-[620px] min-h-[420px] p-8 sm:p-10 shadow-md relative"
-          >
-            {pageSetup.watermark.enabled && pageSetup.watermark.text && (
+        <div className="bg-[#E8EAED] dark:bg-[#14161A] p-4 sm:p-6 rounded-lg overflow-auto max-h-[60vh] space-y-6">
+          {previewPages.map((chunkHtml, idx) => {
+            const pageNum = idx + 1;
+            const totalPages = previewPages.length;
+            const hideFirst = headerFooter.differentFirstPage && pageNum === 1;
+            return (
               <div
+                key={pageNum}
                 style={{
-                  opacity: pageSetup.watermark.opacity,
-                  transform: `translate(-50%, -50%) rotate(${pageSetup.watermark.angle}deg)`,
+                  aspectRatio: `${pw} / ${ph}`,
+                  backgroundColor: pageSetup.backgroundColor,
+                  border: pageSetup.pageBorder ? '1.5px solid #8B0000' : '1px solid #D0D5DD',
                 }}
-                className="pointer-events-none select-none absolute top-1/2 left-1/2 text-[52px] font-bold tracking-widest text-[#141821] whitespace-nowrap"
+                className="mx-auto max-w-[540px] w-full p-7 sm:p-9 shadow-md relative flex flex-col justify-between overflow-hidden text-[#252525]"
               >
-                {pageSetup.watermark.text}
-              </div>
-            )}
+                {pageSetup.watermark.enabled && pageSetup.watermark.text && (
+                  <div
+                    style={{
+                      opacity: pageSetup.watermark.opacity,
+                      transform: `translate(-50%, -50%) rotate(${pageSetup.watermark.angle}deg)`,
+                    }}
+                    className="pointer-events-none select-none absolute top-1/2 left-1/2 text-[44px] font-bold tracking-widest text-[#141821] whitespace-nowrap"
+                  >
+                    {pageSetup.watermark.text}
+                  </div>
+                )}
 
-            {headerFooter.enabled && headerFooter.headerText && (
-              <div className="text-[11px] text-[#5c6475] pb-2 mb-4 border-b border-[#e2e5eb] flex justify-between">
-                <span>{headerFooter.headerText}</span>
-              </div>
-            )}
+                <div className="relative z-10 flex-1 overflow-hidden">
+                  {!hideFirst && headerFooter.enabled && headerFooter.headerText && (
+                    <div className="text-[10px] text-[#666666] pb-1.5 mb-3 border-b border-[#E5E7EB] flex justify-between">
+                      <span className="truncate">{headerFooter.headerText}</span>
+                    </div>
+                  )}
 
-            <div
-              className="folio-prose text-[10pt]"
-              dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(bodyHtml) }}
-            />
+                  {chunkHtml ? (
+                    <div
+                      className="folio-prose text-[8.5pt] leading-[1.4]"
+                      dangerouslySetInnerHTML={{ __html: chunkHtml }}
+                    />
+                  ) : (
+                    <div className="text-[10px] italic text-[#9AA3B2] pt-8 text-center">
+                      Content flows onto page {pageNum} when printed
+                    </div>
+                  )}
+                </div>
 
-            {headerFooter.enabled && (headerFooter.footerText || headerFooter.showPageNumbers) && (
-              <div className="text-[11px] text-[#5c6475] pt-2 mt-6 border-t border-[#e2e5eb] flex items-center justify-between">
-                <span>{headerFooter.footerText}</span>
-                {headerFooter.showPageNumbers && (
-                  <span className="font-mono tabular-nums">
-                    Page 1{headerFooter.pageNumberFormat === 'pageOfTotal' ? ` of ${estimatedPages}` : ''}
-                  </span>
+                {!hideFirst && headerFooter.enabled && (headerFooter.footerText || headerFooter.showPageNumbers) && (
+                  <div className="relative z-10 text-[10px] text-[#666666] pt-1.5 mt-4 border-t border-[#E5E7EB] flex items-center justify-between gap-3">
+                    {numPos === 'left' && headerFooter.showPageNumbers ? (
+                      <>
+                        <span className="font-mono tabular-nums font-semibold">
+                          Page {pageNum}{headerFooter.pageNumberFormat === 'pageOfTotal' ? ` of ${totalPages}` : ''}
+                        </span>
+                        <span className="truncate">{headerFooter.footerText}</span>
+                      </>
+                    ) : numPos === 'center' && headerFooter.showPageNumbers ? (
+                      <div className="w-full text-center font-mono tabular-nums font-semibold">
+                        Page {pageNum}{headerFooter.pageNumberFormat === 'pageOfTotal' ? ` of ${totalPages}` : ''}
+                        {headerFooter.footerText ? ` · ${headerFooter.footerText}` : ''}
+                      </div>
+                    ) : (
+                      <>
+                        <span className="truncate">{headerFooter.footerText}</span>
+                        {headerFooter.showPageNumbers && (
+                          <span className="font-mono tabular-nums font-semibold shrink-0">
+                            Page {pageNum}{headerFooter.pageNumberFormat === 'pageOfTotal' ? ` of ${totalPages}` : ''}
+                          </span>
+                        )}
+                      </>
+                    )}
+                  </div>
                 )}
               </div>
-            )}
-          </div>
+            );
+          })}
         </div>
       </div>
     </ModalFrame>

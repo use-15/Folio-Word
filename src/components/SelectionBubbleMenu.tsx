@@ -43,7 +43,7 @@ export function SelectionBubbleMenu({
         onClick={() => editor.chain().focus().toggleBold().run()}
         className={`w-7 h-7 rounded-md inline-flex items-center justify-center transition-colors ${
           editor.isActive('bold')
-            ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa]'
+            ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5]'
             : 'text-[#374151] dark:text-[#cbd5e1] hover:bg-[#f0f2f5] dark:hover:bg-[#1f2633]'
         }`}
       >
@@ -59,7 +59,7 @@ export function SelectionBubbleMenu({
         onClick={() => editor.chain().focus().toggleItalic().run()}
         className={`w-7 h-7 rounded-md inline-flex items-center justify-center transition-colors ${
           editor.isActive('italic')
-            ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa]'
+            ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5]'
             : 'text-[#374151] dark:text-[#cbd5e1] hover:bg-[#f0f2f5] dark:hover:bg-[#1f2633]'
         }`}
       >
@@ -75,7 +75,7 @@ export function SelectionBubbleMenu({
         onClick={() => editor.chain().focus().toggleUnderline().run()}
         className={`w-7 h-7 rounded-md inline-flex items-center justify-center transition-colors ${
           editor.isActive('underline')
-            ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa]'
+            ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5]'
             : 'text-[#374151] dark:text-[#cbd5e1] hover:bg-[#f0f2f5] dark:hover:bg-[#1f2633]'
         }`}
       >
@@ -91,7 +91,7 @@ export function SelectionBubbleMenu({
         onClick={() => editor.chain().focus().toggleStrike().run()}
         className={`w-7 h-7 rounded-md inline-flex items-center justify-center transition-colors ${
           editor.isActive('strike')
-            ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa]'
+            ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5]'
             : 'text-[#374151] dark:text-[#cbd5e1] hover:bg-[#f0f2f5] dark:hover:bg-[#1f2633]'
         }`}
       >
@@ -136,7 +136,7 @@ export function SelectionBubbleMenu({
         onClick={onOpenLinkModal}
         className={`w-7 h-7 rounded-md inline-flex items-center justify-center transition-colors ${
           editor.isActive('link')
-            ? 'bg-[#eff4ff] dark:bg-[#1e293b] text-[#1d4ed8] dark:text-[#60a5fa]'
+            ? 'bg-[#FBEAEA] dark:bg-[#3A1919] text-[#8B0000] dark:text-[#FCA5A5]'
             : 'text-[#374151] dark:text-[#cbd5e1] hover:bg-[#f0f2f5] dark:hover:bg-[#1f2633]'
         }`}
       >

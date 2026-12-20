@@ -1,0 +1,610 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Word Editor – Home Tab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8B0000',
+        'on-primary': '#FFFFFF',
+        'primary-secondary': '#A61919',
+        'on-primary-secondary': '#FFFFFF',
+        'primary-deep': '#650000',
+        'on-primary-deep': '#FFFFFF',
+        'primary-light': '#FBEAEA',
+        'on-primary-light': '#650000',
+        'secondary': '#1565C0',
+        'on-secondary': '#FFFFFF',
+        'secondary-hover': '#2878C7',
+        'on-secondary-hover': '#FFFFFF',
+        'secondary-light': '#EAF3FC',
+        'on-secondary-light': '#0D3B66',
+        'secondary-deep': '#0D3B66',
+        'on-secondary-deep': '#FFFFFF',
+        'accent': '#FFC107',
+        'on-accent': '#252525',
+        'accent-secondary': '#FFD54F',
+        'on-accent-secondary': '#252525',
+        'accent-light': '#FFF4CC',
+        'on-accent-light': '#3F2E00',
+        'background': '#F3F4F6',
+        'on-background': '#252525',
+        'workspace': '#E8EAED',
+        'on-workspace': '#252525',
+        'surface': '#FFFFFF',
+        'on-surface': '#252525',
+        'surface-muted': '#F8F9FA',
+        'on-surface-muted': '#666666',
+        'text-primary': '#252525',
+        'text-secondary': '#666666',
+        'border': '#D9DDE3',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'doc': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'doc-title': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'doc-h1': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'doc-h2': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'doc-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-xs': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '180ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-text-primary font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- A. TOP APPLICATION HEADER + B. QUICK ACCESS TOOLBAR -->
+    <header class="bg-primary text-on-primary px-gutter-md py-gutter-xs flex items-center justify-between gap-gutter-md border-b border-primary-deep z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs pr-gutter-sm border-r border-on-primary/20">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-surface text-primary font-headline text-label-lg font-bold">W</span>
+          <span class="font-headline text-title-sm text-on-primary hidden sm:inline" data-design-text-token="title-sm">Word</span>
+        </div>
+
+        <!-- AutoSave Toggle -->
+        <div class="hidden md:flex items-center gap-gutter-xs pr-gutter-sm border-r border-on-primary/20">
+          <span class="font-label text-label-sm text-on-primary/90">AutoSave</span>
+          <button type="button" aria-pressed="true" aria-label="Toggle AutoSave" class="w-8 h-4 rounded-full bg-accent flex items-center justify-end p-0.5 transition-colors duration-state-change">
+            <span class="w-3 h-3 rounded-full bg-on-accent"></span>
+          </button>
+        </div>
+
+        <!-- Quick Access Toolbar -->
+        <nav aria-label="Quick Access Toolbar" class="flex items-center gap-0.5">
+          <button type="button" aria-label="Save" title="Save (Ctrl+S)" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-primary-secondary text-on-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">save</span>
+          </button>
+          <button type="button" aria-label="Undo" title="Undo (Ctrl+Z)" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-primary-secondary text-on-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">undo</span>
+          </button>
+          <button type="button" aria-label="Redo" title="Redo (Ctrl+Y)" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-primary-secondary text-on-primary/60">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">redo</span>
+          </button>
+          <button type="button" aria-label="Print" title="Print (Ctrl+P)" class="hidden sm:inline-flex w-7 h-7 items-center justify-center rounded-sm hover:bg-primary-secondary text-on-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">print</span>
+          </button>
+          <button type="button" aria-label="Quick Print" title="Quick Print" class="hidden lg:inline-flex w-7 h-7 items-center justify-center rounded-sm hover:bg-primary-secondary text-on-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">bolt</span>
+          </button>
+          <button type="button" aria-label="Open Document" title="Open" class="hidden lg:inline-flex w-7 h-7 items-center justify-center rounded-sm hover:bg-primary-secondary text-on-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">folder_open</span>
+          </button>
+          <button type="button" aria-label="New Document" title="New Document" class="hidden lg:inline-flex w-7 h-7 items-center justify-center rounded-sm hover:bg-primary-secondary text-on-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">note_add</span>
+          </button>
+          <button type="button" aria-label="Customize Quick Access Toolbar" class="w-6 h-7 inline-flex items-center justify-center rounded-sm hover:bg-primary-secondary text-on-primary">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_drop_down</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Document Title & Tell Me Search -->
+      <div class="flex items-center gap-gutter-md flex-1 max-w-xl justify-center">
+        <div class="hidden xl:flex items-center gap-gutter-xs">
+          <span class="font-label text-label-md text-on-primary truncate" data-design-text-token="label-md">Neural_Governance_2026.docx</span>
+          <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm bg-primary-deep text-on-primary/90 font-label text-label-sm">
+            <span class="material-symbols-outlined text-[12px] text-accent" aria-hidden="true">cloud_done</span>
+            Saved
+          </span>
+        </div>
+        <div class="relative flex-1 max-w-xs hidden md:flex items-center">
+          <span class="material-symbols-outlined text-[16px] text-on-primary/80 absolute left-2.5 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Tell me what you want to do..." aria-label="Tell me command search" class="w-full pl-8 pr-3 py-1 bg-primary-deep border border-on-primary/20 rounded-sm font-body text-body-sm text-on-primary placeholder:text-on-primary/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus:border-accent">
+        </div>
+      </div>
+
+      <!-- Right Actions: Comments, Share, Profile, Window Controls -->
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-primary-secondary hover:bg-primary-deep text-on-primary font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">comment</span>
+          <span data-design-text-token="label-md">Comments</span>
+          <span class="px-1 rounded-full bg-accent text-on-accent font-mono text-mono-xs tabular-nums">3</span>
+        </button>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 px-3 py-1 bg-secondary text-on-secondary hover:bg-secondary-hover rounded-sm font-label text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">group_add</span>
+          <span data-design-text-token="label-md">Share</span>
+        </button>
+        <div class="relative flex items-center pl-gutter-xs">
+          <button type="button" aria-label="User profile: Dr. Elena Rostova" class="w-7 h-7 rounded-full bg-secondary-deep text-on-secondary-deep font-label text-label-sm flex items-center justify-center border border-on-primary/40">
+            ER
+          </button>
+          <span class="w-2 h-2 rounded-full bg-accent border border-primary absolute bottom-0 right-0"></span>
+        </div>
+        <div class="hidden xl:flex items-center gap-1 pl-gutter-xs border-l border-on-primary/20">
+          <button type="button" aria-label="Minimize window" class="w-6 h-6 inline-flex items-center justify-center rounded-sm hover:bg-primary-secondary text-on-primary/80">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">remove</span>
+          </button>
+          <button type="button" aria-label="Maximize window" class="w-6 h-6 inline-flex items-center justify-center rounded-sm hover:bg-primary-secondary text-on-primary/80">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">crop_square</span>
+          </button>
+          <button type="button" aria-label="Close window" class="w-6 h-6 inline-flex items-center justify-center rounded-sm hover:bg-error text-on-primary/80">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- C. RIBBON TAB NAVIGATION -->
+    <nav aria-label="Ribbon Tabs" class="bg-surface border-b border-border px-gutter-md flex items-center gap-1 overflow-x-auto">
+      <button type="button" class="px-3 py-1.5 my-1 rounded-sm bg-primary text-on-primary font-label text-label-md hover:bg-primary-secondary transition-colors duration-state-change">File</button>
+      <button type="button" aria-current="page" class="px-3 py-2 font-label text-label-md text-primary font-semibold border-b-2 border-primary bg-primary-light/40 whitespace-nowrap">Home</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary hover:bg-surface-muted whitespace-nowrap">Insert</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary hover:bg-surface-muted whitespace-nowrap">Draw</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary hover:bg-surface-muted whitespace-nowrap">Design</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary hover:bg-surface-muted whitespace-nowrap">Layout</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary hover:bg-surface-muted whitespace-nowrap">References</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary hover:bg-surface-muted whitespace-nowrap">Mailings</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary hover:bg-surface-muted whitespace-nowrap">Review</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary hover:bg-surface-muted whitespace-nowrap">View</button>
+      <button type="button" class="px-3 py-2 font-label text-label-md text-text-secondary hover:text-text-primary hover:bg-surface-muted whitespace-nowrap">Help</button>
+    </nav>
+
+    <!-- D. RIBBON COMMAND PANEL (HOME TAB) -->
+    <section aria-label="Home Ribbon Commands" class="bg-surface border-b border-border px-gutter-md py-1.5 flex items-stretch gap-gutter-sm overflow-x-auto">
+      <!-- CLIPBOARD -->
+      <div class="flex flex-col justify-between pr-gutter-sm border-r border-border shrink-0">
+        <div class="flex items-start gap-1">
+          <button type="button" class="flex flex-col items-center justify-center px-2 py-1 rounded-sm hover:bg-background text-text-primary">
+            <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">content_paste</span>
+            <span class="font-label text-label-sm">Paste</span>
+          </button>
+          <div class="flex flex-col gap-0.5">
+            <button type="button" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm hover:bg-background font-label text-label-sm text-text-primary">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_cut</span>
+              Cut
+            </button>
+            <button type="button" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm hover:bg-background font-label text-label-sm text-text-primary">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+              Copy
+            </button>
+            <button type="button" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm hover:bg-background font-label text-label-sm text-text-primary">
+              <span class="material-symbols-outlined text-[15px] text-accent" aria-hidden="true">imagesearch_roller</span>
+              Format Painter
+            </button>
+          </div>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary text-center mt-0.5">Clipboard</span>
+      </div>
+
+      <!-- FONT -->
+      <div class="flex flex-col justify-between pr-gutter-sm border-r border-border shrink-0">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-1">
+            <select aria-label="Font Family" class="h-7 px-2 py-0 text-body-sm border border-border rounded-sm bg-surface text-text-primary w-32">
+              <option selected>Aptos</option>
+              <option>Arial</option>
+              <option>Inter</option>
+              <option>Times New Roman</option>
+            </select>
+            <select aria-label="Font Size" class="h-7 px-1.5 py-0 text-body-sm border border-border rounded-sm bg-surface text-text-primary w-14 font-mono tabular-nums">
+              <option>10</option>
+              <option selected>11</option>
+              <option>12</option>
+              <option>14</option>
+              <option>16</option>
+              <option>22</option>
+            </select>
+            <button type="button" aria-label="Increase Font Size" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary font-label text-label-md">A↑</button>
+            <button type="button" aria-label="Decrease Font Size" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary font-label text-label-sm">A↓</button>
+            <button type="button" aria-label="Clear Formatting" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">format_clear</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-0.5">
+            <button type="button" aria-pressed="true" aria-label="Bold" class="w-7 h-7 inline-flex items-center justify-center rounded-sm bg-primary-light text-on-primary-light border border-primary/25">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">format_bold</span>
+            </button>
+            <button type="button" aria-label="Italic" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">format_italic</span>
+            </button>
+            <button type="button" aria-label="Underline" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">format_underlined</span>
+            </button>
+            <button type="button" aria-label="Strikethrough" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">strikethrough_s</span>
+            </button>
+            <button type="button" aria-label="Subscript" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">subscript</span>
+            </button>
+            <button type="button" aria-label="Superscript" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">superscript</span>
+            </button>
+            <span class="w-px h-5 bg-border mx-0.5"></span>
+            <button type="button" aria-label="Text Effects" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-secondary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">auto_awesome</span>
+            </button>
+            <button type="button" aria-label="Text Highlight Colour" class="inline-flex items-center justify-center h-7 px-1.5 rounded-sm hover:bg-background border-b-2 border-accent text-text-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">ink_highlighter</span>
+            </button>
+            <button type="button" aria-label="Font Colour" class="inline-flex items-center justify-center h-7 px-1.5 rounded-sm hover:bg-background border-b-2 border-primary text-text-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">format_color_text</span>
+            </button>
+          </div>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary text-center mt-0.5">Font</span>
+      </div>
+
+      <!-- PARAGRAPH -->
+      <div class="flex flex-col justify-between pr-gutter-sm border-r border-border shrink-0">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-0.5">
+            <button type="button" aria-label="Bulleted List" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">format_list_bulleted</span>
+            </button>
+            <button type="button" aria-label="Numbered List" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">format_list_numbered</span>
+            </button>
+            <button type="button" aria-label="Multilevel List" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">checklist</span>
+            </button>
+            <span class="w-px h-5 bg-border mx-0.5"></span>
+            <button type="button" aria-label="Decrease Indent" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">format_indent_decrease</span>
+            </button>
+            <button type="button" aria-label="Increase Indent" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">format_indent_increase</span>
+            </button>
+            <button type="button" aria-label="Sort" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">sort_by_alpha</span>
+            </button>
+            <button type="button" aria-label="Show/Hide Formatting Marks" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">format_paragraph</span>
+            </button>
+          </div>
+          <div class="flex items-center gap-0.5">
+            <button type="button" aria-pressed="true" aria-label="Align Left" class="w-7 h-7 inline-flex items-center justify-center rounded-sm bg-primary-light text-on-primary-light border border-primary/25">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">format_align_left</span>
+            </button>
+            <button type="button" aria-label="Align Center" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">format_align_center</span>
+            </button>
+            <button type="button" aria-label="Align Right" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">format_align_right</span>
+            </button>
+            <button type="button" aria-label="Justify" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">format_align_justify</span>
+            </button>
+            <span class="w-px h-5 bg-border mx-0.5"></span>
+            <button type="button" aria-label="Line and Paragraph Spacing" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">format_line_spacing</span>
+            </button>
+            <button type="button" aria-label="Shading" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">format_color_fill</span>
+            </button>
+            <button type="button" aria-label="Borders" class="w-7 h-7 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-primary">
+              <span class="material-symbols-outlined text-[17px]" aria-hidden="true">border_all</span>
+            </button>
+          </div>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary text-center mt-0.5">Paragraph</span>
+      </div>
+
+      <!-- STYLES -->
+      <div class="flex flex-col justify-between pr-gutter-sm border-r border-border shrink-0">
+        <div class="flex items-center gap-1.5">
+          <button type="button" class="px-2.5 py-1.5 border border-primary bg-primary-light/50 rounded-sm text-left min-w-[72px]">
+            <div class="font-doc text-body-sm text-text-primary font-medium">AaBbCc</div>
+            <div class="font-label text-label-sm text-primary">Normal</div>
+          </button>
+          <button type="button" class="px-2.5 py-1.5 border border-border bg-surface hover:bg-surface-muted rounded-sm text-left min-w-[72px]">
+            <div class="font-doc text-body-sm text-text-primary">AaBbCc</div>
+            <div class="font-label text-label-sm text-text-secondary">No Spacing</div>
+          </button>
+          <button type="button" class="px-2.5 py-1.5 border border-border bg-surface hover:bg-surface-muted rounded-sm text-left min-w-[72px]">
+            <div class="font-doc text-body-md text-secondary font-bold">AaBbCc</div>
+            <div class="font-label text-label-sm text-text-secondary">Heading 1</div>
+          </button>
+          <button type="button" class="px-2.5 py-1.5 border border-border bg-surface hover:bg-surface-muted rounded-sm text-left min-w-[72px]">
+            <div class="font-doc text-body-sm text-secondary font-semibold">AaBbCc</div>
+            <div class="font-label text-label-sm text-text-secondary">Heading 2</div>
+          </button>
+          <button type="button" class="px-2.5 py-1.5 border border-border bg-surface hover:bg-surface-muted rounded-sm text-left min-w-[72px]">
+            <div class="font-doc text-title-sm text-text-primary font-bold">AaBb</div>
+            <div class="font-label text-label-sm text-text-secondary">Title</div>
+          </button>
+          <button type="button" aria-label="More Styles" class="h-12 px-1.5 border border-border rounded-sm hover:bg-background text-text-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary text-center mt-0.5">Styles</span>
+      </div>
+
+      <!-- EDITING -->
+      <div class="flex flex-col justify-between shrink-0">
+        <div class="flex flex-col gap-0.5">
+          <button type="button" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm hover:bg-background font-label text-label-sm text-text-primary">
+            <span class="material-symbols-outlined text-[15px] text-secondary" aria-hidden="true">find_in_page</span>
+            Find
+          </button>
+          <button type="button" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm hover:bg-background font-label text-label-sm text-text-primary">
+            <span class="material-symbols-outlined text-[15px] text-secondary" aria-hidden="true">find_replace</span>
+            Replace
+          </button>
+          <button type="button" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm hover:bg-background font-label text-label-sm text-text-primary">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">select_all</span>
+            Select
+          </button>
+        </div>
+        <span class="font-label text-label-sm text-text-secondary text-center mt-0.5">Editing</span>
+      </div>
+    </section>
+
+    <!-- MAIN 3-COLUMN WORKSPACE -->
+    <div class="flex-1 flex overflow-hidden">
+
+      <!-- F. LEFT NAVIGATION PANEL -->
+      <aside aria-label="Document Navigation Pane" class="w-60 bg-surface border-r border-border hidden lg:flex flex-col shrink-0">
+        <div class="flex items-center justify-between px-gutter-md py-gutter-sm border-b border-border bg-surface-muted">
+          <span class="font-headline text-title-sm text-text-primary" data-design-text-token="title-sm">Navigation</span>
+          <button type="button" aria-label="Close Navigation Pane" class="w-6 h-6 inline-flex items-center justify-center rounded-sm hover:bg-background text-text-secondary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="p-gutter-sm border-b border-border">
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-[15px] text-text-secondary absolute left-2.5 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search document..." aria-label="Search document" class="w-full pl-8 pr-2 py-1 bg-surface-muted border border-border rounded-sm font-body text-body-sm text-text-primary placeholder:text-text-secondary focus:border-secondary focus:ring-1 focus:ring-secondary">
+          </div>
+        </div>
+        <div role="tablist" aria-label="Navigation Views" class="flex border-b border-border text-label-sm font-label">
+          <button role="tab" aria-selected="true" class="flex-1 py-1.5 text-primary border-b-2 border-primary bg-primary-light/30">Headings</button>
+          <button role="tab" aria-selected="false" class="flex-1 py-1.5 text-text-secondary hover:text-text-primary">Pages</button>
+          <button role="tab" aria-selected="false" class="flex-1 py-1.5 text-text-secondary hover:text-text-primary">Results</button>
+        </div>
+        <nav aria-label="Document Headings Tree" class="flex-1 overflow-y-auto p-gutter-sm flex flex-col gap-0.5">
+          <a href="#sec-title" class="px-2 py-1.5 rounded-sm bg-primary-light text-on-primary-light font-label text-label-md font-semibold">Neural Governance 2026</a>
+          <a href="#sec-1" class="px-2 py-1 rounded-sm hover:bg-surface-muted font-body text-body-sm text-text-primary pl-3">1. Executive Summary</a>
+          <a href="#sec-1-1" class="px-2 py-1 rounded-sm hover:bg-surface-muted font-body text-body-sm text-text-secondary pl-6">1.1 Architectural Scope</a>
+          <a href="#sec-2" class="px-2 py-1 rounded-sm hover:bg-surface-muted font-body text-body-sm text-text-primary pl-3">2. Empirical Benchmarks</a>
+          <a href="#sec-3" class="px-2 py-1 rounded-sm hover:bg-surface-muted font-body text-body-sm text-text-primary pl-3">3. Verification Protocol</a>
+          <a href="#sec-4" class="px-2 py-1 rounded-sm hover:bg-surface-muted font-body text-body-sm text-text-primary pl-3">4. References</a>
+        </nav>
+      </aside>
+
+      <!-- E. DOCUMENT WORKSPACE -->
+      <main class="flex-1 bg-workspace overflow-y-auto flex flex-col items-center">
+        <!-- Horizontal Ruler -->
+        <div class="w-full bg-surface border-b border-border px-4 py-1 flex justify-center sticky top-0 z-10">
+          <div class="w-[794px] max-w-full flex items-center justify-between font-mono text-mono-xs text-text-secondary tabular-nums px-14">
+            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+          </div>
+        </div>
+
+        <!-- White A4 Page 1 -->
+        <article class="w-[794px] max-w-[95%] bg-surface border border-border shadow-md my-6 px-12 py-12 flex flex-col gap-gutter-md">
+          <header id="sec-title" class="border-b border-border pb-4">
+            <h1 class="font-doc text-doc-title text-text-primary text-balance">Distributed Neural Computing &amp; Enterprise Governance</h1>
+            <p class="font-doc text-body-md text-text-secondary mt-1">A Quantitative Framework for Deterministic Audit Trails in Multi-Region Clusters</p>
+            <div class="flex items-center gap-gutter-md mt-2 font-label text-label-sm text-secondary">
+              <span>Dr. Elena Rostova, MIT CSAIL</span>
+              <span>·</span>
+              <span>Manuscript v4.2</span>
+            </div>
+          </header>
+
+          <section id="sec-1" class="flex flex-col gap-gutter-sm">
+            <h2 class="font-doc text-doc-h1 text-secondary">1. Executive Summary</h2>
+            <p class="font-doc text-doc-body text-text-primary text-pretty">
+              Modern enterprise inference pipelines require verifiable execution guarantees across heterogeneous compute nodes. By combining <mark class="bg-accent-light text-on-accent-light px-1 rounded-sm">cryptographic state attestation</mark> with low-overhead telemetry, organizations can audit model outputs without degrading tail latency.<sup class="text-secondary font-semibold">1</sup>
+            </p>
+            <h3 id="sec-1-1" class="font-doc text-doc-h2 text-text-primary mt-1">1.1 Core Governance Requirements</h3>
+            <ul class="list-disc pl-6 font-doc text-doc-body text-text-primary flex flex-col gap-1">
+              <li>Deterministic checkpointing across regional failover boundaries.</li>
+              <li>Real-time policy enforcement with sub-millisecond verification hooks.</li>
+              <li>Immutable provenance logs exported to standardized <a href="#sec-4" class="text-secondary underline">ISO-42001</a> compliance schemas.</li>
+            </ul>
+          </section>
+
+          <figure class="my-2 border border-border rounded-sm p-3 bg-surface-muted/40">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBuzzI3PD3rgJ713BN-tTZFsYAyD_0GQkXdK5aveF-VVWNd2Mq82l1hl1vTNH3pTAdOqQCG-R2WQU6B3XPdCntXtAuEc4U1YX0om1FVVxjS4qsl-Fs5OeeCu-95b_vTi05AwbWKX3zSDvA-ZxHOu89dp1anAfp-WHqJUfMC2gJreFpLywfOWvucd5zIm9-RkoItpX48eB1hyCOCajCQIjwkBdZi4OVjBJFHDkbeH6zA9mITf5scJsxZBLqMfoHHvEttJg0" alt="Three-tier distributed neural governance architecture diagram" class="w-full h-48 object-contain bg-surface rounded-sm">
+            <figcaption class="font-label text-label-sm text-text-secondary text-center mt-2">
+              Figure 1. Three-tier distributed governance topology connecting edge inference nodes to regional audit ledgers.
+            </figcaption>
+          </figure>
+
+          <section id="sec-2" class="flex flex-col gap-gutter-sm">
+            <h2 class="font-doc text-doc-h1 text-secondary">2. Empirical Benchmarks</h2>
+            <table class="w-full border-collapse border border-border font-doc text-body-sm">
+              <thead>
+                <tr class="bg-primary text-on-primary">
+                  <th class="border border-border px-3 py-1.5 text-left font-semibold">Cluster Topology</th>
+                  <th class="border border-border px-3 py-1.5 text-right font-semibold">p99 Latency (ms)</th>
+                  <th class="border border-border px-3 py-1.5 text-right font-semibold">Audit Overhead</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="bg-surface">
+                  <td class="border border-border px-3 py-1.5">Single-Region Baseline</td>
+                  <td class="border border-border px-3 py-1.5 text-right font-mono tabular-nums">14.2</td>
+                  <td class="border border-border px-3 py-1.5 text-right font-mono tabular-nums">0.4%</td>
+                </tr>
+                <tr class="bg-surface-muted">
+                  <td class="border border-border px-3 py-1.5">Multi-Region Active-Active</td>
+                  <td class="border border-border px-3 py-1.5 text-right font-mono tabular-nums">18.7</td>
+                  <td class="border border-border px-3 py-1.5 text-right font-mono tabular-nums">1.1%</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <footer class="mt-4 pt-3 border-t border-border font-body text-body-sm text-text-secondary flex items-center justify-between">
+            <span>¹ Rostova, E. et al. (2026). <em>Deterministic Attestation in Neural Clusters</em>, p. 14.</span>
+            <span class="font-mono text-mono-xs tabular-nums">Page 1</span>
+          </footer>
+        </article>
+      </main>
+
+      <!-- G. RIGHT CONTEXTUAL PANEL (FORMAT INSPECTOR) -->
+      <aside aria-label="Contextual Format Inspector" class="w-72 bg-surface border-l border-border hidden xl:flex flex-col shrink-0">
+        <div class="flex items-center justify-between px-gutter-md py-gutter-sm border-b border-border bg-secondary-light">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">tune</span>
+            <span class="font-headline text-title-sm text-on-secondary-light">Format Text</span>
+          </div>
+          <button type="button" aria-label="Close Inspector" class="w-6 h-6 inline-flex items-center justify-center rounded-sm hover:bg-surface text-on-secondary-light">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="p-gutter-md flex flex-col gap-gutter-lg overflow-y-auto">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-text-primary">Selected Style</span>
+            <div class="px-3 py-2 rounded-sm border border-border bg-surface-muted flex items-center justify-between">
+              <span class="font-doc text-body-md font-semibold text-text-primary">Normal (Body)</span>
+              <span class="px-1.5 py-0.5 rounded-sm bg-primary-light text-on-primary-light font-label text-label-sm">11 pt</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md text-text-primary">Paragraph Spacing</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-text-secondary">Before</span>
+                <input type="text" value="0 pt" class="px-2 py-1 border border-border rounded-sm font-mono text-mono-xs text-text-primary tabular-nums">
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-sm text-text-secondary">After</span>
+                <input type="text" value="8 pt" class="px-2 py-1 border border-border rounded-sm font-mono text-mono-xs text-text-primary tabular-nums">
+              </label>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-text-primary">Active Collaboration</span>
+            <div class="p-2.5 rounded-sm border border-border bg-secondary-light/50 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-on-secondary-light font-semibold">Dr. Marcus Chen</span>
+                <span class="font-mono text-mono-xs text-text-secondary">2m ago</span>
+              </div>
+              <p class="font-body text-body-sm text-text-secondary">Verified Table 1 latency numbers against Q4 cluster logs.</p>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- H. BOTTOM STATUS BAR -->
+    <footer class="h-7 bg-surface border-t border-border px-gutter-md flex items-center justify-between text-text-secondary font-label text-label-sm shrink-0">
+      <div class="flex items-center gap-gutter-lg">
+        <span class="font-mono text-mono-xs tabular-nums">Page 1 of 4</span>
+        <span class="font-mono text-mono-xs tabular-nums">1,482 words</span>
+        <span class="hidden sm:inline">English (United Kingdom)</span>
+        <span class="hidden md:inline-flex items-center gap-1 text-secondary">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">spellcheck</span>
+          No proofing errors
+        </span>
+        <span class="hidden lg:inline-flex items-center gap-1 text-success">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">accessibility_new</span>
+          Accessibility: Good to go
+        </span>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <div class="hidden sm:flex items-center gap-1 border-r border-border pr-gutter-sm">
+          <button type="button" aria-label="Read Mode" class="p-0.5 rounded-sm hover:bg-background">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">menu_book</span>
+          </button>
+          <button type="button" aria-label="Print Layout" aria-pressed="true" class="p-0.5 rounded-sm bg-primary-light text-primary">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">article</span>
+          </button>
+          <button type="button" aria-label="Web Layout" class="p-0.5 rounded-sm hover:bg-background">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">language</span>
+          </button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">remove</span>
+          <div class="w-20 h-1 bg-border rounded-full relative">
+            <div class="w-1/2 h-1 bg-primary rounded-full"></div>
+            <div class="w-2.5 h-2.5 rounded-full bg-primary border border-surface absolute -top-[3px] left-1/2 -translate-x-1/2"></div>
+          </div>
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">add</span>
+          <span class="font-mono text-mono-xs tabular-nums ml-1">100%</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -274,7 +274,7 @@ export function CitationsModal({
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-1 p-0.5 rounded-md bg-[#f4f5f7] dark:bg-[#0e1117]">
-            {(['APA', 'MLA', 'Chicago'] as const).map((s) => (
+            {(['APA', 'MLA', 'Chicago', 'IEEE', 'Harvard'] as const).map((s) => (
               <button
                 key={s}
                 type="button"
