@@ -44,6 +44,7 @@ import {
   type PageSetup,
 } from '../types/editor';
 import { PWAInstallCard } from './PWAInstall';
+import { ShareFilePanel } from './ShareFilePanel';
 
 export type BackstageSection = 'new' | 'open' | 'info' | 'save' | 'print' | 'share' | 'developer' | 'account' | 'options';
 
@@ -100,6 +101,7 @@ interface FileBackstageProps {
   onUpdatePrefs: (patch: Partial<EditorPreferences>) => void;
   onUpdateDocMeta: (patch: Partial<FolioDocument['metadata']>) => void;
   onUpdatePageSetup?: (patch: Partial<PageSetup>) => void;
+  getBodyHtml?: () => string;
   onNotify: (msg: string) => void;
 }
 
@@ -1111,8 +1113,16 @@ export function FileBackstage(props: FileBackstageProps) {
                     Share
                   </h1>
                   <p className="text-[13px] text-[#666666] dark:text-[#9AA3B2] mt-0.5">
-                    Manage local sharing links, invitations, and document access permissions.
+                    Share the currently open file as DOCX, PDF, HTML, or Markdown to WhatsApp, imo, Messenger, or collaborators.
                   </p>
+                </div>
+
+                <div className="p-5 rounded-[6px] bg-white dark:bg-[#1E2129] border border-[#D9DDE3] dark:border-[#2A2F3A]">
+                  <ShareFilePanel
+                    doc={activeDoc}
+                    getBodyHtml={props.getBodyHtml || (() => '')}
+                    onNotify={props.onNotify}
+                  />
                 </div>
 
                 <div className="p-5 rounded-[6px] bg-white dark:bg-[#1E2129] border border-[#D9DDE3] dark:border-[#2A2F3A] space-y-4">

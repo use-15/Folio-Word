@@ -12,7 +12,8 @@ import {
   X,
 } from 'lucide-react';
 import type { HeadingOutlineItem } from '../lib/editorActions';
-import type { MailMergeRecipient } from '../types/editor';
+import type { FolioDocument, MailMergeRecipient } from '../types/editor';
+import { ShareFilePanel } from './ShareFilePanel';
 
 function DialogShell({
   open,
@@ -67,12 +68,14 @@ function DialogShell({
 /* 1. Share Modal */
 export function ShareModal({
   open,
-  docTitle,
+  doc,
+  getBodyHtml,
   onClose,
   onNotify,
 }: {
   open: boolean;
-  docTitle: string;
+  doc: FolioDocument;
+  getBodyHtml: () => string;
   onClose: () => void;
   onNotify: (msg: string) => void;
 }) {
@@ -84,8 +87,18 @@ export function ShareModal({
   const [copied, setCopied] = useState(false);
 
   return (
-    <DialogShell open={open} title={`Share “${docTitle}”`} maxWidth="max-w-md" onClose={onClose}>
-      <div className="space-y-4">
+    <DialogShell open={open} title={`Share “${doc.title}”`} maxWidth="max-w-lg" onClose={onClose}>
+      <div className="space-y-5">
+        <ShareFilePanel
+          doc={doc}
+          getBodyHtml={getBodyHtml}
+          onNotify={onNotify}
+        />
+
+        <div className="pt-4 border-t border-[#D9DDE3] dark:border-[#2A2F3A] space-y-3">
+          <div className="text-[12px] font-semibold text-[#666666] dark:text-[#9AA3B2] uppercase tracking-wider">
+            Collaborators &amp; Link
+          </div>
         <div className="flex gap-2">
           <input
             type="email"
@@ -145,6 +158,7 @@ export function ShareModal({
             {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
             {copied ? 'Link Copied' : 'Copy Link'}
           </button>
+        </div>
         </div>
       </div>
     </DialogShell>

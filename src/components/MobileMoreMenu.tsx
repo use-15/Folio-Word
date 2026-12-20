@@ -13,6 +13,7 @@ import {
   Quote,
   Search,
   Settings2,
+  Share2,
   Sigma,
   SpellCheck,
   Sun,
@@ -53,6 +54,7 @@ interface MobileMoreMenuProps {
   onOpenCompare?: () => void;
   onOpenBackup?: () => void;
   onOpenInstallGuide?: () => void;
+  onOpenShare?: () => void;
 }
 
 export function MobileMoreMenu(props: MobileMoreMenuProps) {
@@ -172,7 +174,17 @@ export function MobileMoreMenu(props: MobileMoreMenuProps) {
           )}
         </div>
 
-        {/* Export actions */}
+        {/* Share & Export actions */}
+        {props.onOpenShare && (
+          <button
+            type="button"
+            onClick={() => closeAnd(props.onOpenShare!)}
+            className="w-full h-11 px-3 rounded-lg bg-[#1565C0] hover:bg-[#2878C7] text-white text-[13px] font-semibold flex items-center justify-center gap-2 mb-3"
+          >
+            <Share2 className="w-4 h-4" />
+            Share File (WhatsApp, imo, Messenger)
+          </button>
+        )}
         <p className="text-[11.5px] font-medium text-[#5c6475] dark:text-[#94a3b8] mb-1.5">Export</p>
         <div className="grid grid-cols-2 gap-1.5 mb-3">
           <button

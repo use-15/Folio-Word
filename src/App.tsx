@@ -1143,6 +1143,7 @@ export default function App() {
       { id: 'track', label: 'Toggle track changes (suggesting)', category: 'Review', run: () => setPrefs((p) => ({ ...p, trackChanges: !p.trackChanges })) },
       { id: 'compare', label: 'Compare documents or snapshots', category: 'Review', run: () => setComparePickerOpen(true) },
       { id: 'backup', label: 'Offline backup bundle (.folio.json)', category: 'Storage', run: () => setBackupModalOpen(true) },
+      { id: 'share-file', label: 'Share file (DOCX, PDF, HTML, MD → WhatsApp/imo/Messenger)', category: 'Share', run: () => setShareModalOpen(true) },
       { id: 'install-app', label: 'Install app (laptop / Android)', category: 'App', run: () => setInstallGuideOpen(true) },
       { id: 'stats', label: 'Document statistics', category: 'Tools', run: () => setStatsModalOpen(true) },
     ],
@@ -2185,6 +2186,7 @@ export default function App() {
         onOpenHeaderFooter={() => setHeaderFooterModalOpen(true)}
         onNewDocument={handleCreateBlank}
         onOpenInstallGuide={() => setInstallGuideOpen(true)}
+        onOpenShare={() => setShareModalOpen(true)}
         onExportDocx={handleExportDocx}
         onExportHtml={handleExportHtml}
         onExportMarkdown={handleExportMarkdown}
@@ -2501,12 +2503,14 @@ export default function App() {
           updateActiveDoc((d) => ({ ...d, metadata: { ...d.metadata, ...patch } }), false)
         }
         onUpdatePageSetup={handleUpdatePageSetup}
+        getBodyHtml={() => editor?.getHTML() || ''}
         onNotify={notify}
       />
 
       <ShareModal
         open={shareModalOpen}
-        docTitle={activeDoc.title}
+        doc={activeDoc}
+        getBodyHtml={() => editor?.getHTML() || ''}
         onClose={() => setShareModalOpen(false)}
         onNotify={notify}
       />

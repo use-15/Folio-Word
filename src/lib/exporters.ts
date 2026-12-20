@@ -25,8 +25,11 @@ import {
   WidthType,
   convertInchesToTwip,
 } from 'docx';
+import { jsPDF } from 'jspdf';
 import { marked } from 'marked';
 import type { FolioDocument } from '../types/editor';
+
+export type ShareableFormat = 'docx' | 'pdf' | 'html' | 'md';
 
 function downloadBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
@@ -39,7 +42,7 @@ function downloadBlob(blob: Blob, filename: string): void {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function safeFilename(title: string, ext: string): string {
+export function safeFilename(title: string, ext: string): string {
   const base = (title || 'Untitled Document')
     .replace(/[^a-zA-Z0-9 _-]+/g, '')
     .trim()
@@ -401,7 +404,7 @@ function buildDocxChildren(nodes: JSONContent[] = []): (Paragraph | Table)[] {
   return children.length > 0 ? children : [new Paragraph({ children: [new TextRun({ text: '' })] })];
 }
 
-export async function exportToDocx(doc: FolioDocument): Promise<void> {
+async function generateDocxFile(doc: FolioDocument): Promise<File> {
   const { pageSetup, headerFooter } = doc;
   const isLandscape = pageSetup.orientation === 'landscape';
   const widthIn = isLandscape ? pageSetup.heightIn : pageSetup.widthIn;
@@ -495,10 +498,438 @@ export async function exportToDocx(doc: FolioDocument): Promise<void> {
   });
 
   const blob = await Packer.toBlob(docxDocument);
-  downloadBlob(blob, safeFilename(doc.title, 'docx'));
+  return new File([blob], safeFilename(doc.title, 'docx'), {
+    type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  });
 }
 
-export function exportToHtml(doc: FolioDocument, bodyHtml: string): void {
+export async function buildDocxFile(doc: FolioDocument): Promise<File> {
+  return generateDocxFile(doc);
+}
+
+export async function exportToDocx(doc: FolioDocument): Promise<void> {
+  const file = await generateDocxFile(doc);
+  downloadBlob(file, file.name);
+}
+
+function collectPlainText(nodes?: JSONContent[]): string {
+  if (!nodes || nodes.length === 0) return '';
+  return nodes
+    .map((node) => {
+      if (node.type === 'hardBreak') return '\n';
+      if (node.type === 'text') return node.text || '';
+      if (node.content) return collectPlainText(node.content);
+      return '';
+    })
+    .join('');
+}
+
+function detectParagraphStyle(nodes?: JSONContent[]): 'normal' | 'bold' | 'italic' | 'bolditalic' {
+  if (!nodes || nodes.length === 0) return 'normal';
+  const textNodes = nodes.filter((n) => n.type === 'text' && (n.text || '').trim().length > 0);
+  if (textNodes.length === 0) return 'normal';
+  const allBold = textNodes.every((n) => (n.marks || []).some((m) => m.type === 'bold'));
+  const allItalic = textNodes.every((n) => (n.marks || []).some((m) => m.type === 'italic'));
+  if (allBold && allItalic) return 'bolditalic';
+  if (allBold) return 'bold';
+  if (allItalic) return 'italic';
+  return 'normal';
+}
+
+export async function buildPdfFile(doc: FolioDocument): Promise<File> {
+  const { pageSetup, headerFooter } = doc;
+  const isLandscape = pageSetup.orientation === 'landscape';
+  const rawW = Number(pageSetup.widthIn) || 8.5;
+  const rawH = Number(pageSetup.heightIn) || 11;
+  const pageW = isLandscape ? Math.max(rawW, rawH) : Math.min(rawW, rawH);
+  const pageH = isLandscape ? Math.min(rawW, rawH) : Math.max(rawW, rawH);
+
+  const mTop = Math.max(0.25, Number(pageSetup.marginsIn.top) || 1);
+  const mRight = Math.max(0.25, Number(pageSetup.marginsIn.right) || 1);
+  const mBottom = Math.max(0.25, Number(pageSetup.marginsIn.bottom) || 1);
+  const mLeft = Math.max(0.25, Number(pageSetup.marginsIn.left) || 1);
+  const contentW = Math.max(1.5, pageW - mLeft - mRight);
+
+  const pdf = new jsPDF({
+    orientation: isLandscape ? 'landscape' : 'portrait',
+    unit: 'in',
+    format: [pageW, pageH],
+    compress: true,
+  });
+
+  pdf.setProperties({
+    title: doc.title || 'Untitled Document',
+    author: doc.metadata.author || 'Aung Naing Su',
+    creator: 'Word — Document Processor',
+  });
+
+  const bottomLimit = pageH - mBottom;
+  let y = mTop;
+
+  const ensureSpace = (neededIn: number) => {
+    if (y + neededIn > bottomLimit && y > mTop + 0.01) {
+      pdf.addPage([pageW, pageH], isLandscape ? 'landscape' : 'portrait');
+      y = mTop;
+    }
+  };
+
+  const writeWrappedText = (
+    text: string,
+    opts: {
+      font?: 'helvetica' | 'times' | 'courier';
+      style?: 'normal' | 'bold' | 'italic' | 'bolditalic';
+      sizePt?: number;
+      color?: [number, number, number];
+      indentIn?: number;
+      maxWidthIn?: number;
+      lineHeightFactor?: number;
+      align?: 'left' | 'center' | 'right' | 'justify';
+      spaceAfterIn?: number;
+      spaceBeforeIn?: number;
+    } = {},
+  ) => {
+    const {
+      font = 'helvetica',
+      style = 'normal',
+      sizePt = 11,
+      color = [37, 37, 37],
+      indentIn = 0,
+      maxWidthIn = contentW - indentIn,
+      lineHeightFactor = 1.4,
+      align = 'left',
+      spaceAfterIn = 0.08,
+      spaceBeforeIn = 0,
+    } = opts;
+
+    const lineH = (sizePt / 72) * lineHeightFactor;
+    pdf.setFont(font, style);
+    pdf.setFontSize(sizePt);
+    pdf.setTextColor(color[0], color[1], color[2]);
+
+    const clean = text.replace(/\r/g, '');
+    const paragraphs = clean.split('\n');
+    if (spaceBeforeIn > 0 && y > mTop + 0.01) {
+      y += spaceBeforeIn;
+    }
+
+    for (const para of paragraphs) {
+      const lines = pdf.splitTextToSize(para || ' ', Math.max(0.5, maxWidthIn)) as string[];
+      for (const line of lines) {
+        ensureSpace(lineH);
+        const x =
+          align === 'center'
+            ? mLeft + contentW / 2
+            : align === 'right'
+              ? mLeft + contentW
+              : mLeft + indentIn;
+        const textAlign: 'left' | 'center' | 'right' =
+          align === 'center' || align === 'right' ? align : 'left';
+        pdf.text(line, x, y + sizePt / 72, { align: textAlign });
+        y += lineH;
+      }
+    }
+    y += spaceAfterIn;
+  };
+
+  const renderNodes = (nodes: JSONContent[] = [], indentIn = 0) => {
+    for (const node of nodes) {
+      switch (node.type) {
+        case 'heading': {
+          const level = (node.attrs?.level as number) || 1;
+          const sizes: Record<number, number> = { 1: 20, 2: 15, 3: 12.5, 4: 11.5 };
+          const colors: Record<number, [number, number, number]> = {
+            1: [37, 37, 37],
+            2: [21, 101, 192],
+            3: [139, 0, 0],
+            4: [37, 37, 37],
+          };
+          const sizePt = sizes[level] || 14;
+          const text = collectPlainText(node.content);
+          ensureSpace((sizePt / 72) * 2.2);
+          writeWrappedText(text, {
+            style: 'bold',
+            sizePt,
+            color: colors[level] || [37, 37, 37],
+            indentIn,
+            align: (node.attrs?.textAlign as 'left' | 'center' | 'right' | 'justify') || 'left',
+            spaceBeforeIn: level === 1 ? 0.04 : 0.14,
+            spaceAfterIn: 0.07,
+            lineHeightFactor: 1.25,
+          });
+          break;
+        }
+        case 'paragraph': {
+          const text = collectPlainText(node.content);
+          if (!text.trim()) {
+            y += 0.12;
+            break;
+          }
+          writeWrappedText(text, {
+            style: detectParagraphStyle(node.content),
+            sizePt: 11,
+            indentIn,
+            align: (node.attrs?.textAlign as 'left' | 'center' | 'right' | 'justify') || 'left',
+            spaceAfterIn: 0.09,
+          });
+          break;
+        }
+        case 'bulletList': {
+          for (const item of node.content || []) {
+            const firstPara = (item.content || []).find((c) => c.type === 'paragraph');
+            const text = firstPara ? collectPlainText(firstPara.content) : '';
+            writeWrappedText(`•  ${text}`, {
+              indentIn: indentIn + 0.18,
+              sizePt: 11,
+              spaceAfterIn: 0.05,
+            });
+            const nested = (item.content || []).filter((c) => c.type !== 'paragraph');
+            if (nested.length > 0) renderNodes(nested, indentIn + 0.28);
+          }
+          y += 0.04;
+          break;
+        }
+        case 'orderedList': {
+          (node.content || []).forEach((item, idx) => {
+            const firstPara = (item.content || []).find((c) => c.type === 'paragraph');
+            const text = firstPara ? collectPlainText(firstPara.content) : '';
+            writeWrappedText(`${idx + 1}.  ${text}`, {
+              indentIn: indentIn + 0.18,
+              sizePt: 11,
+              spaceAfterIn: 0.05,
+            });
+            const nested = (item.content || []).filter((c) => c.type !== 'paragraph');
+            if (nested.length > 0) renderNodes(nested, indentIn + 0.28);
+          });
+          y += 0.04;
+          break;
+        }
+        case 'taskList': {
+          for (const item of node.content || []) {
+            const checked = Boolean(item.attrs?.checked);
+            const text = collectPlainText(item.content);
+            writeWrappedText(`${checked ? '[x]' : '[ ]'}  ${text}`, {
+              indentIn: indentIn + 0.18,
+              sizePt: 10.5,
+              spaceAfterIn: 0.05,
+            });
+          }
+          y += 0.04;
+          break;
+        }
+        case 'blockquote':
+        case 'callout': {
+          const text = collectPlainText(node.content).trim();
+          if (!text) break;
+          const isCallout = node.type === 'callout';
+          pdf.setFont('helvetica', isCallout ? 'normal' : 'italic');
+          pdf.setFontSize(10.5);
+          const innerW = Math.max(0.8, contentW - indentIn - 0.28);
+          const lines = pdf.splitTextToSize(text, innerW) as string[];
+          const boxH = lines.length * ((10.5 / 72) * 1.4) + 0.18;
+          ensureSpace(boxH);
+          pdf.setFillColor(isCallout ? 234 : 246, isCallout ? 243 : 247, isCallout ? 252 : 249);
+          pdf.rect(mLeft + indentIn, y, contentW - indentIn, boxH, 'F');
+          pdf.setFillColor(isCallout ? 21 : 139, isCallout ? 101 : 0, isCallout ? 192 : 0);
+          pdf.rect(mLeft + indentIn, y, 0.04, boxH, 'F');
+          y += 0.09;
+          writeWrappedText(text, {
+            style: isCallout ? 'normal' : 'italic',
+            sizePt: 10.5,
+            color: [37, 37, 37],
+            indentIn: indentIn + 0.16,
+            maxWidthIn: innerW,
+            spaceAfterIn: 0.12,
+          });
+          break;
+        }
+        case 'codeBlock': {
+          const text = collectPlainText(node.content);
+          pdf.setFont('courier', 'normal');
+          pdf.setFontSize(9.5);
+          const innerW = Math.max(0.8, contentW - indentIn - 0.2);
+          const lines = pdf.splitTextToSize(text || ' ', innerW) as string[];
+          const boxH = Math.max(0.3, lines.length * ((9.5 / 72) * 1.35) + 0.16);
+          ensureSpace(Math.min(boxH, bottomLimit - mTop));
+          pdf.setFillColor(244, 245, 247);
+          pdf.rect(mLeft + indentIn, y, contentW - indentIn, Math.min(boxH, bottomLimit - y), 'F');
+          y += 0.08;
+          writeWrappedText(text, {
+            font: 'courier',
+            sizePt: 9.5,
+            color: [37, 37, 37],
+            indentIn: indentIn + 0.1,
+            maxWidthIn: innerW,
+            lineHeightFactor: 1.35,
+            spaceAfterIn: 0.14,
+          });
+          break;
+        }
+        case 'horizontalRule': {
+          ensureSpace(0.2);
+          y += 0.08;
+          pdf.setDrawColor(217, 221, 227);
+          pdf.setLineWidth(0.012);
+          pdf.line(mLeft + indentIn, y, mLeft + contentW, y);
+          y += 0.14;
+          break;
+        }
+        case 'pageBreak':
+        case 'sectionBreak': {
+          pdf.addPage([pageW, pageH], isLandscape ? 'landscape' : 'portrait');
+          y = mTop;
+          break;
+        }
+        case 'table': {
+          const rows = node.content || [];
+          if (rows.length === 0) break;
+          const colCount = Math.max(
+            1,
+            ...rows.map((r) => (r.content || []).length),
+          );
+          const colW = (contentW - indentIn) / colCount;
+          const pad = 0.07;
+
+          rows.forEach((row, rIdx) => {
+            const cells = row.content || [];
+            const isHeader =
+              rIdx === 0 && cells.some((c) => c.type === 'tableHeader');
+            pdf.setFont('helvetica', isHeader ? 'bold' : 'normal');
+            pdf.setFontSize(9.5);
+            const cellLines = cells.map((c) =>
+              pdf.splitTextToSize(
+                collectPlainText(c.content).trim() || ' ',
+                Math.max(0.3, colW - pad * 2),
+              ) as string[],
+            );
+            const maxLines = Math.max(1, ...cellLines.map((l) => l.length));
+            const rowH = maxLines * ((9.5 / 72) * 1.35) + pad * 2;
+            ensureSpace(rowH);
+
+            cells.forEach((_, cIdx) => {
+              const cx = mLeft + indentIn + cIdx * colW;
+              if (isHeader) {
+                pdf.setFillColor(139, 0, 0);
+                pdf.rect(cx, y, colW, rowH, 'F');
+                pdf.setTextColor(255, 255, 255);
+              } else {
+                if (rIdx % 2 === 0) {
+                  pdf.setFillColor(248, 249, 250);
+                  pdf.rect(cx, y, colW, rowH, 'F');
+                }
+                pdf.setTextColor(37, 37, 37);
+              }
+              pdf.setDrawColor(217, 221, 227);
+              pdf.setLineWidth(0.008);
+              pdf.rect(cx, y, colW, rowH, 'S');
+              let ty = y + pad + 9.5 / 72;
+              for (const line of cellLines[cIdx] || []) {
+                pdf.text(line, cx + pad, ty);
+                ty += (9.5 / 72) * 1.35;
+              }
+            });
+            y += rowH;
+          });
+          y += 0.14;
+          break;
+        }
+        case 'image': {
+          const src = String(node.attrs?.src || '');
+          const match = src.match(/^data:image\/(png|jpe?g|webp);base64,/i);
+          if (match) {
+            try {
+              const fmt = match[1].toLowerCase().startsWith('png') ? 'PNG' : 'JPEG';
+              const widthPct = Math.min(100, Math.max(20, parseInt(String(node.attrs?.width || '75%'), 10) || 75));
+              const imgW = contentW * (widthPct / 100);
+              const imgH = Math.min(imgW * 0.62, Math.max(1.5, bottomLimit - mTop - 0.5));
+              ensureSpace(imgH + 0.12);
+              const align = String(node.attrs?.align || 'left');
+              const ix =
+                align === 'center'
+                  ? mLeft + (contentW - imgW) / 2
+                  : align === 'right'
+                    ? mLeft + contentW - imgW
+                    : mLeft;
+              pdf.addImage(src, fmt, ix, y, imgW, imgH);
+              y += imgH + 0.14;
+            } catch {
+              writeWrappedText(`[Image: ${String(node.attrs?.alt || 'Embedded image')}]`, {
+                style: 'italic',
+                color: [102, 102, 102],
+                sizePt: 9.5,
+              });
+            }
+          } else {
+            writeWrappedText(`[Image: ${String(node.attrs?.alt || 'Embedded image')}]`, {
+              style: 'italic',
+              color: [102, 102, 102],
+              sizePt: 9.5,
+            });
+          }
+          break;
+        }
+      }
+    }
+  };
+
+  renderNodes(doc.content.content || []);
+
+  // Stamp headers & footers across pages
+  const totalPages = pdf.getNumberOfPages();
+  if (headerFooter.enabled) {
+    for (let p = 1; p <= totalPages; p++) {
+      pdf.setPage(p);
+      if (headerFooter.differentFirstPage && p === 1) continue;
+      pdf.setFont('helvetica', 'normal');
+      pdf.setFontSize(8.5);
+      pdf.setTextColor(102, 102, 102);
+
+      if (headerFooter.headerText.trim()) {
+        pdf.text(headerFooter.headerText.trim(), mLeft + contentW, Math.max(0.28, mTop * 0.55), {
+          align: 'right',
+        });
+      }
+
+      const footerParts: string[] = [];
+      if (headerFooter.footerText.trim()) footerParts.push(headerFooter.footerText.trim());
+      if (headerFooter.showPageNumbers) {
+        footerParts.push(
+          headerFooter.pageNumberFormat === 'pageOfTotal'
+            ? `Page ${p} of ${totalPages}`
+            : `Page ${p}`,
+        );
+      }
+      if (footerParts.length > 0) {
+        const align =
+          headerFooter.pageNumberPosition === 'left'
+            ? 'left'
+            : headerFooter.pageNumberPosition === 'center'
+              ? 'center'
+              : 'right';
+        const fx =
+          align === 'center'
+            ? mLeft + contentW / 2
+            : align === 'left'
+              ? mLeft
+              : mLeft + contentW;
+        pdf.text(footerParts.join('  ·  '), fx, Math.min(pageH - 0.22, pageH - mBottom * 0.45), {
+          align,
+        });
+      }
+    }
+  }
+
+  const blob = pdf.output('blob');
+  return new File([blob], safeFilename(doc.title, 'pdf'), {
+    type: 'application/pdf',
+  });
+}
+
+export async function exportToPdf(doc: FolioDocument): Promise<void> {
+  const file = await buildPdfFile(doc);
+  downloadBlob(file, file.name);
+}
+
+export function buildHtmlFile(doc: FolioDocument, bodyHtml: string): File {
   const cleanBody = DOMPurify.sanitize(bodyHtml);
   const { pageSetup, headerFooter } = doc;
   const headerBlock =
@@ -542,7 +973,14 @@ export function exportToHtml(doc: FolioDocument, bodyHtml: string): void {
 </body>
 </html>`;
 
-  downloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), safeFilename(doc.title, 'html'));
+  return new File([html], safeFilename(doc.title, 'html'), {
+    type: 'text/html;charset=utf-8',
+  });
+}
+
+export function exportToHtml(doc: FolioDocument, bodyHtml: string): void {
+  const file = buildHtmlFile(doc, bodyHtml);
+  downloadBlob(file, file.name);
 }
 
 function escapeHtml(value: string): string {
@@ -631,9 +1069,37 @@ function serializeBlocksMarkdown(nodes: JSONContent[] = []): string {
     .join('\n\n');
 }
 
-export function exportToMarkdown(doc: FolioDocument): void {
+export function buildMarkdownFile(doc: FolioDocument): File {
   const md = serializeBlocksMarkdown(doc.content.content || []);
-  downloadBlob(new Blob([md], { type: 'text/markdown;charset=utf-8' }), safeFilename(doc.title, 'md'));
+  return new File([md], safeFilename(doc.title, 'md'), {
+    type: 'text/markdown;charset=utf-8',
+  });
+}
+
+export function exportToMarkdown(doc: FolioDocument): void {
+  const file = buildMarkdownFile(doc);
+  downloadBlob(file, file.name);
+}
+
+export async function buildShareFile(
+  doc: FolioDocument,
+  format: ShareableFormat,
+  bodyHtml: string,
+): Promise<File> {
+  switch (format) {
+    case 'docx':
+      return buildDocxFile(doc);
+    case 'pdf':
+      return buildPdfFile(doc);
+    case 'html':
+      return buildHtmlFile(doc, bodyHtml);
+    case 'md':
+      return buildMarkdownFile(doc);
+  }
+}
+
+export function downloadFile(file: File): void {
+  downloadBlob(file, file.name);
 }
 
 export function exportToText(doc: FolioDocument, plainText: string): void {
