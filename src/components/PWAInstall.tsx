@@ -203,6 +203,9 @@ export function InstallGuideModal({
                 </span>
                 <span>Tap <strong>Install app</strong> (or <strong>Add to Home screen</strong>) and confirm. Word appears in your app drawer and runs full-screen offline.</span>
               </li>
+              <li className="p-2.5 rounded-[4px] bg-[#FFF4CC] dark:bg-[#3A2E05] border border-[#FFC107]/70 text-[11.5px] text-[#252525] dark:text-[#FDE68A]">
+                Note: If Chrome says &ldquo;This app cannot be installed&rdquo; on a preview link, publish the app first and open the public URL in Chrome—preview links require sign-in, which blocks Android&apos;s app installer and logo check.
+              </li>
             </ol>
           )}
 

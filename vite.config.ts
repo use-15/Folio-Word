@@ -12,6 +12,8 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
+        useCredentials: true,
+        includeManifestIcons: false,
         includeAssets: [
           'favicon.ico',
           'apple-touch-icon.png',
@@ -27,9 +29,11 @@ export default defineConfig(() => {
           theme_color: '#8B0000',
           background_color: '#F3F4F6',
           display: 'standalone',
+          display_override: ['standalone', 'minimal-ui'],
           orientation: 'any',
           start_url: '/',
           scope: '/',
+          prefer_related_applications: false,
           categories: ['productivity', 'office'],
           icons: [
             {
